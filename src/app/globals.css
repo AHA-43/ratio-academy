@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-plex), system-ui, sans-serif;
+}
+@theme {
+  --color-navy: #07014f;
+  --color-milk: #f4f1eb;
+  --color-line: #e4ded4;
+  --color-corn: #7584f7;
+  --color-camel: #b66f4a;
+  --color-royal: #234e31;
+}
+@layer base {
+  body { @apply bg-milk text-navy; }
+  :focus-visible { outline: 3px solid var(--color-corn); outline-offset: 2px; }
+}
+@layer components {
+  .card { @apply rounded-2xl border border-line bg-white p-5; }
+  .btn { @apply inline-flex min-h-12 cursor-pointer items-center justify-center rounded-xl bg-navy px-5 font-semibold text-white hover:opacity-90 disabled:opacity-50; }
+  .btn-soft { @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-xl border border-line bg-white px-4 font-medium hover:bg-milk; }
+  .field { @apply min-h-12 w-full rounded-xl border border-line bg-white px-3; }
+  .badge { @apply inline-block rounded-full px-3 py-1 text-xs font-semibold; }
+}
