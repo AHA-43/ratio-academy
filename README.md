@@ -17,7 +17,7 @@ npm run demo        # http://localhost:3000
 ## التشغيل مع Supabase
 
 1. أنشئ مشروع Supabase، وانسخ `.env.example` إلى `.env.local` وضع الرابط والمفتاح العام (publishable) فقط.
-2. طبّق ملفات `supabase/migrations` بالترتيب (عبر SQL Editor أو `npx supabase link` ثم `npx supabase db push`).
+2. الأسرع: الصق `supabase/setup.sql` كاملًا في SQL Editor. أو طبّق ملفات `supabase/migrations` بالترتيب (عبر SQL Editor أو `npx supabase link` ثم `npx supabase db push`).
 3. لا تشغّل `supabase/seed.sql` على الإنتاج؛ فهو بيانات وهمية.
 4. في Authentication فعّل الدخول بالبريد مع تأكيد البريد، وأضف `<رابط الموقع>/auth/callback` إلى Redirect URLs.
 5. أنشئ الفرع الأول والمسؤول الأول من SQL Editor، ثم ادخل بالبريد نفسه:
