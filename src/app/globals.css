@@ -1,12 +1,15 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-plex), system-ui, sans-serif;
+  --font-sans: "TT Fors", "Volt Arabic", var(--font-plex), system-ui, sans-serif;
 }
 @theme {
   --color-navy: #07014f;
   --color-milk: #f4f1eb;
-  --color-line: #e4ded4;
+  --color-line: #dbd4ca; /* Sweet Milk */
+  --color-violet: #bf9bde;
+  --color-chocolate: #2d1919;
+  --color-silver: #bbbbbb;
   --color-corn: #7584f7;
   --color-camel: #b66f4a;
   --color-royal: #234e31;
@@ -25,8 +28,11 @@
 }
 @layer components {
   .card { @apply rounded-2xl border border-line bg-white p-5 shadow-[0_1px_2px_rgb(7_1_79/0.04),0_8px_24px_-12px_rgb(7_1_79/0.12)]; }
-  .hero { @apply relative overflow-hidden rounded-3xl p-6 text-white sm:p-8; background: radial-gradient(120% 140% at 100% 0%, #3a3fc9 0%, transparent 55%), radial-gradient(90% 120% at 0% 100%, #b66f4a 0%, transparent 50%), #07014f; }
-  .hero::after { content: ""; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Ccircle cx='60' cy='60' r='40' fill='none' stroke='white' stroke-opacity='0.05'/%3E%3Ccircle cx='60' cy='60' r='24' fill='none' stroke='white' stroke-opacity='0.05'/%3E%3C/svg%3E"); pointer-events: none; }
+  .hero { @apply relative isolate overflow-hidden rounded-3xl p-6 text-white sm:p-8; background: radial-gradient(110% 130% at 100% 0%, #2a2fa8 0%, transparent 55%), #07014f; }
+  .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("/brand/mark-white.png") 0 0 / 44px repeat; opacity: 0.045; transform: rotate(-12deg) scale(1.4); }
+  .hero::after { content: ""; position: absolute; inset-block: 0; width: 42%; z-index: -1; background: url("/brand/mark-3d-corner.jpg") center / cover; opacity: 0.55; }
+  :dir(ltr) .hero::after { right: 0; mask-image: linear-gradient(to left, #000 20%, transparent); }
+  :dir(rtl) .hero::after { left: 0; mask-image: linear-gradient(to right, #000 20%, transparent); }
   .tile { @apply rounded-2xl bg-milk p-4; }
   .glass { @apply rounded-2xl border border-white/20 bg-white/10 backdrop-blur; }
   .btn { @apply inline-flex min-h-12 cursor-pointer items-center justify-center rounded-xl bg-navy px-5 font-semibold text-white hover:opacity-90 disabled:opacity-50; }

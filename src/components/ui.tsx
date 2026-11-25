@@ -20,9 +20,10 @@ export async function Shell({ locale, me, children }: { locale: Locale; me?: Emp
       {isDemo && <p className="bg-camel px-4 py-2 text-center text-sm font-semibold text-white">{t.demo}</p>}
       <header className="sticky top-0 z-10 bg-navy/95 text-white backdrop-blur">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-5 gap-y-1 px-4 py-2">
-          <Link href={`/${locale}`} className="flex items-center gap-2 text-lg font-bold">
-            <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden><rect width="32" height="32" rx="9" fill="#7584f7" /><path d="M8 12h13v6a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6zM21 13h2a3 3 0 0 1 0 6h-2M12 6c0 2 2 2 2 4M16 6c0 2 2 2 2 4" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            {t.app}
+          <Link href={`/${locale}`} className="flex items-center gap-3" aria-label={t.app}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={locale === "ar" ? "/brand/arabic-white.png" : "/brand/latin-white.png"} alt="" width={116} height={36} className="h-9 w-auto" />
+            <span className="h-5 w-px bg-white/30" aria-hidden /><span className="text-sm font-semibold tracking-wide text-white/85">{t.academy}</span>
           </Link>
           <nav className="flex flex-wrap gap-x-4">
             {links.map(([href, label]) => <Link key={href} href={`/${locale}${href}`} className="rounded-lg px-2 py-2 text-white/85 hover:bg-white/10 hover:text-white">{label}</Link>)}
@@ -46,6 +47,13 @@ export async function Shell({ locale, me, children }: { locale: Locale; me?: Emp
         </form>
       )}
       <main className="mx-auto max-w-5xl space-y-5 px-4 py-6 [&>*]:rise">{children}</main>
+      <footer className="mt-10 bg-navy text-white/80">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-4 px-4 py-6 text-sm">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/roundel-white.png" alt="Ratio Coffee" width={64} height={64} className="size-16" />
+          <p>{t.app}</p>
+        </div>
+      </footer>
     </>
   );
 }
