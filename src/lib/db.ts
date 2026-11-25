@@ -73,7 +73,7 @@ export const getDb = cache(async (): Promise<Db | null> => {
       const out: T[] = [];
       for (let from = 0; ; from += 1000) {
         const { data: rows, error } = await sb.from(table).select("*").match(filter)
-          .order(ORDER[table] ?? "id").range(from, from + 999);
+          .order(ORDER[table]?.[0] ?? "id").order(ORDER[table]?.[1] ?? ORDER[table]?.[0] ?? "id").range(from, from + 999);
         if (error) throw new Error(error.message);
         out.push(...(rows as T[]));
         if (rows.length < 1000) return out;
@@ -87,7 +87,7 @@ export const getDb = cache(async (): Promise<Db | null> => {
   };
 });
 /** Stable paging column for tables without an id. */
-const ORDER: Record<string, string> = { stages: "code", domains: "code" };
+const ORDER: Record<string, string[]> = { stages: ["code"], domains: ["code"], field_results: ["assessment_id", "item_id"], question_keys: ["question_id"] };
 
 /** Every fake person, for the demo switcher only. */
 export async function demoUsers() {

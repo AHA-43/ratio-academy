@@ -92,3 +92,69 @@ export async function submitAssessment(_: State, f: FormData): Promise<State> {
   revalidatePath("/", "layout");
   redirect(`/${locale}/trainee/${enrollment}`);
 }
+
+const KINDS = ["theory_test", "checklist"];
+
+export async function saveDomain(_: State, f: FormData): Promise<State> {
+  const { db } = await requireUser(loc(f), ["admin"]);
+  try { await db.rpc("save_domain", { p_code: str(f, "code"), p_name_ar: str(f, "name_ar"), p_name_en: str(f, "name_en") }); }
+  catch { return { error: "failed" }; }
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+export async function createContent(_: State, f: FormData): Promise<State> {
+  const { db, locale } = await requireUser(loc(f), ["admin"]);
+  const kind = str(f, "kind");
+  if (!KINDS.includes(kind)) return { error: "failed" };
+  let id: string;
+  try {
+    id = await db.rpc<string>("create_content", { p_kind: kind, p_stage: str(f, "stage"), p_title_ar: str(f, "title_ar"), p_title_en: str(f, "title_en") });
+  } catch { return { error: "failed" }; }
+  revalidatePath("/", "layout");
+  redirect(`/${locale}/content/${kind}/${id}`);
+}
+
+export async function addQuestion(_: State, f: FormData): Promise<State> {
+  const { db } = await requireUser(loc(f), ["admin"]);
+  const options = [1, 2, 3, 4].flatMap((n) => {
+    const ar = str(f, `opt_ar_${n}`);
+    return ar ? [{ n, id: "abcd"[n - 1], ar, en: str(f, `opt_en_${n}`) || undefined }] : [];
+  });
+  const correct = options.find((o) => String(o.n) === str(f, "correct"));
+  if (!correct) return { error: "failed" };
+  try {
+    await db.rpc("add_question", {
+      p_test: str(f, "parent"), p_domain: str(f, "domain"), p_prompt_ar: str(f, "prompt_ar"), p_prompt_en: str(f, "prompt_en"),
+      p_options: options.map(({ id, ar, en }) => ({ id, ar, ...(en ? { en } : {}) })), p_correct: correct.id,
+    });
+  } catch { return { error: "failed" }; }
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+export async function addItem(_: State, f: FormData): Promise<State> {
+  const { db } = await requireUser(loc(f), ["admin"]);
+  try {
+    await db.rpc("add_item", { p_checklist: str(f, "parent"), p_domain: str(f, "domain"), p_prompt_ar: str(f, "prompt_ar"),
+      p_prompt_en: str(f, "prompt_en"), p_critical: f.get("critical") === "on" });
+  } catch { return { error: "failed" }; }
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+export async function togglePublish(f: FormData) {
+  const { db } = await requireUser(loc(f), ["admin"]);
+  if (!KINDS.includes(str(f, "kind"))) return;
+  await db.rpc("set_published", { p_kind: str(f, "kind"), p_id: str(f, "id"), p_published: str(f, "publish") === "1" });
+  revalidatePath("/", "layout");
+}
+
+export async function recordDecision(_: State, f: FormData): Promise<State> {
+  const { db } = await requireUser(loc(f), ["admin"]);
+  try {
+    await db.rpc("record_approval", { p_type: str(f, "type"), p_id: str(f, "id"), p_decision: str(f, "decision"), p_note: str(f, "note") });
+  } catch { return { error: "failed" }; }
+  revalidatePath("/", "layout");
+  return { ok: true };
+}

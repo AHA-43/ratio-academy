@@ -30,12 +30,16 @@ select '<الرقم الوظيفي>', '<الاسم>', '<البريد بحروف 
 
 6. `npm run build && npm start`.
 
-إدخال الاختبارات وقوائم الفحص الحقيقية يتم من Supabase مباشرة؛ لا توجد شاشة لتحريرها في MVP-1.
+إدخال الاختبارات وقوائم الفحص من شاشة «المحتوى» (للمسؤول). لتحديد من يسجّل الاعتماد النهائي:
+
+```sql
+update employees set can_approve = true where employee_no = '<الرقم الوظيفي>' and role = 'admin';
+```
 
 ## الاختبارات
 
 ```bash
 npm test            # الجاهزية، CSV، الترجمة، وقاعدة البيانات مع RLS على Postgres في الذاكرة (PGlite)
 npm run typecheck
-npm run test:e2e    # يحتاج Chrome وخادم demo جديدًا يعمل
+npm run test:e2e    # (CHROME_PATH لتحديد المتصفح) يحتاج Chrome وخادم demo جديدًا يعمل
 ```

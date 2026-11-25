@@ -34,6 +34,21 @@ const ar = {
   branches: "الفروع", code: "الرمز", nameAr: "الاسم بالعربية", nameEn: "الاسم بالإنجليزية", add: "إضافة",
   demoUser: "المستخدم التجريبي", name: "الاسم", domainsTitle: "المجالات A–H", status: "الحالة",
   domainUnnamed: "الاسم لم يُحدد", empty: "لا توجد بيانات.",
+  content: "المحتوى", approvals: "الاعتمادات", newTest: "اختبار نظري جديد", newChecklist: "قائمة فحص جديدة",
+  titleAr: "العنوان بالعربية", titleEn: "العنوان بالإنجليزية", create: "إنشاء", testsTitle: "الاختبارات النظرية", checklistsTitle: "قوائم الفحص",
+  questions: "الأسئلة", items: "البنود", publish: "نشر", unpublish: "إيقاف النشر", published: "منشور", unpublished: "غير منشور",
+  addQuestion: "إضافة سؤال", addItem: "إضافة بند", promptAr: "النص بالعربية", promptEn: "النص بالإنجليزية", optionN: "الخيار",
+  correctOne: "الصحيح", noDomain: "بدون مجال", criticalCheck: "بند حرج", noContent: "لا يوجد محتوى بعد. ابدأ بإنشاء أول عنصر.",
+  nameDomain: "سمِّ المجال", optionsHint: "خياران على الأقل. حدّد الخيار الصحيح.", draftOnly: "كل ما يُضاف هنا يبدأ مسودة غير منشورة.",
+  pendingApproval: "بانتظار القرار", sendQuality: "إرسال للجودة", approve: "اعتماد", backDraft: "إعادة لمسودة", noteOpt: "ملاحظة (اختياري)",
+  approvalLog: "سجل الاعتمادات", by: "بواسطة", when: "التاريخ", nothingPending: "كل شيء معتمد، أو لا يوجد محتوى بعد.", logEmpty: "لا قرارات مسجلة بعد.",
+  approverOnly: "الاعتماد النهائي لا يسجله إلا من تحدده قاعدة البيانات. غيرهم يستطيع الإرسال للجودة أو إعادة المسودة فقط.",
+  entCriteria: "معايير النجاح", entDomain: "مجال", entTest: "اختبار نظري", entQuestion: "سؤال", entChecklist: "قائمة فحص", entItem: "بند فحص",
+  hello: "مرحبًا", daysLeft: "يوم متبقٍ", cohort: "ملخص الدفعة", traineesCount: "متدربون", average: "المتوسط", all: "الكل", search: "بحث بالاسم",
+  history: "السجل", attemptsTitle: "محاولات الاختبار", assessmentsTitle: "التقييمات الميدانية", assessor: "المقيّم", score: "الدرجة",
+  radarTitle: "الأداء الميداني حسب المجال", radarEmpty: "يظهر بعد أول تقييم ميداني.", noHistory: "لا سجل بعد.",
+  courseJourney: "مسار الدورة", today: "اليوم", passMark: "حد النجاح", nextStep: "الخطوة التالية", doTest: "أكمل الاختبار النظري", waitField: "بانتظار التقييم الميداني من المشرف",
+  allClear: "أنجزت كل المطلوب في هذه المرحلة", fieldNotes: "ملاحظات", emptyStateHint: "لم يُنشر أي اختبار أو قائمة فحص لهذه المرحلة بعد.",
 };
 export type Dict = typeof ar;
 const en: Dict = {
@@ -67,6 +82,21 @@ const en: Dict = {
   branches: "Branches", code: "Code", nameAr: "Arabic name", nameEn: "English name", add: "Add",
   demoUser: "Demo user", name: "Name", domainsTitle: "Domains A–H", status: "Status",
   domainUnnamed: "Name not set", empty: "No data.",
+  content: "Content", approvals: "Approvals", newTest: "New theory test", newChecklist: "New checklist",
+  titleAr: "Arabic title", titleEn: "English title", create: "Create", testsTitle: "Theory tests", checklistsTitle: "Checklists",
+  questions: "Questions", items: "Items", publish: "Publish", unpublish: "Unpublish", published: "Published", unpublished: "Unpublished",
+  addQuestion: "Add question", addItem: "Add item", promptAr: "Arabic text", promptEn: "English text", optionN: "Option",
+  correctOne: "Correct", noDomain: "No domain", criticalCheck: "Critical item", noContent: "No content yet. Create the first one.",
+  nameDomain: "Name the domain", optionsHint: "At least two options. Mark the correct one.", draftOnly: "Everything added here starts as an unpublished draft.",
+  pendingApproval: "Awaiting decision", sendQuality: "Send to Quality", approve: "Approve", backDraft: "Back to draft", noteOpt: "Note (optional)",
+  approvalLog: "Approval log", by: "By", when: "Date", nothingPending: "Everything is approved, or there is no content yet.", logEmpty: "No decisions recorded yet.",
+  approverOnly: "Only people designated in the database can record final approval. Others can send to Quality or return to draft.",
+  entCriteria: "Pass criteria", entDomain: "Domain", entTest: "Theory test", entQuestion: "Question", entChecklist: "Checklist", entItem: "Checklist item",
+  hello: "Hello", daysLeft: "days left", cohort: "Cohort summary", traineesCount: "Trainees", average: "Average", all: "All", search: "Search by name",
+  history: "History", attemptsTitle: "Test attempts", assessmentsTitle: "Field assessments", assessor: "Assessor", score: "Score",
+  radarTitle: "Field performance by domain", radarEmpty: "Appears after the first field assessment.", noHistory: "No history yet.",
+  courseJourney: "Course journey", today: "Today", passMark: "Pass mark", nextStep: "Next step", doTest: "Complete the theory test", waitField: "Waiting for the supervisor's field assessment",
+  allClear: "Everything required at this stage is done", fieldNotes: "Notes", emptyStateHint: "No test or checklist has been published for this stage yet.",
 };
 export const dicts: Record<Locale, Dict> = { ar, en };
 /** Picks the localized text, falling back to the other language. */

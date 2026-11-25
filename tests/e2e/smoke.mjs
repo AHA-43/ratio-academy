@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
 const base = process.env.BASE_URL ?? "http://localhost:3000";
 const shots = process.env.SHOTS;
-const b = await chromium.launch({ channel: "chrome" });
+const b = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: "chrome" });
 const p = await b.newPage({ viewport: { width: 390, height: 844 } });
 const problems = [];
 p.on("pageerror", (e) => problems.push(e.message));
@@ -67,6 +67,28 @@ await as("4");
 assert.match(await main(), /≥ 85%/);
 await as("3", "/ar/settings");
 assert.match(p.url(), /\/ar$/); // trainee redirected
+// Content authoring and approvals, as the fake admin.
+await as("1", "/ar/content");
+await p.click("text=+ اختبار نظري جديد");
+await p.fill("input[name=title_ar]", "اختبار وهمي جديد");
+await p.click("main details[open] button.btn");
+await p.waitForURL(/content\/theory_test\//);
+await p.fill("textarea[name=prompt_ar]", "سؤال وهمي جديد");
+await p.fill("input[name=opt_ar_1]", "أ"); await p.fill("input[name=opt_ar_2]", "ب");
+await p.click("main section.card button.btn");
+await p.waitForSelector("text=تم الحفظ");
+assert.match(await main(), /سؤال وهمي جديد/);
+assert.match(await main(), /✓/);
+await shot("content-detail");
+await as("1", "/ar/approvals");
+assert.match(await main(), /اختبار وهمي جديد/);
+await p.locator("main .card", { hasText: "اختبار وهمي جديد" }).first().locator("button[value=approved]").click();
+await p.waitForSelector("text=سجل الاعتمادات");
+await as("1", "/ar/approvals");
+await shot("approvals");
+assert.match(await main(), /مسؤول وهمي/); // the log names who decided
+await as("2", "/ar/approvals");
+await p.waitForURL(/\/ar$|\/ar\/team/); // supervisors cannot open it
 assert.deepEqual(problems, []);
 await b.close();
 console.log("smoke ok");

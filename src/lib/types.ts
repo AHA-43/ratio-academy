@@ -3,7 +3,7 @@ export type Approval = "draft" | "pending_quality" | "approved";
 export type Branch = { id: string; code: string; name_ar: string; name_en: string | null };
 export type Employee = {
   id: string; employee_no: string; auth_user_id: string | null; full_name_ar: string; full_name_en: string | null;
-  email: string | null; role: Role; branch_id: string; is_active: boolean;
+  email: string | null; role: Role; branch_id: string; is_active: boolean; can_approve: boolean;
 };
 export type Stage = { code: string; sort: number; name_ar: string; name_en: string };
 export type Domain = { code: string; name_ar: string | null; name_en: string | null; approval: Approval };
@@ -25,5 +25,9 @@ export type Item = {
 };
 export type Attempt = { id: string; enrollment_id: string; test_id: string; score: number; submitted_at: string };
 export type Assessment = {
-  id: string; enrollment_id: string; checklist_id: string; field_score: number; critical_score: number | null; submitted_at: string;
+  id: string; enrollment_id: string; checklist_id: string; assessor_id: string; field_score: number; critical_score: number | null; submitted_at: string;
+};
+export type FieldResult = { assessment_id: string; item_id: string; result: "meets" | "does_not_meet"; note: string | null };
+export type ApprovalRecord = {
+  id: string; entity_type: string; entity_id: string; decision: Approval; decided_by: string; note: string | null; decided_at: string;
 };

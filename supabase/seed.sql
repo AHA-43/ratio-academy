@@ -46,3 +46,6 @@ insert into field_assessments (id, enrollment_id, checklist_id, assessor_id, fie
 insert into field_results (assessment_id, item_id, result)
 select a.id, i.id, (case when a.critical_score = 50 and i.sort = 1 then 'does_not_meet' else 'meets' end)::check_result
 from field_assessments a, checklist_items i where i.approval <> 'pending_quality';
+
+-- Fake demo admin may approve, only so the approvals screen can be shown. Real approvers are set in the database.
+update employees set can_approve = true where id = '00000000-0000-4000-8000-000000000001';
