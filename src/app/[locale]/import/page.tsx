@@ -1,0 +1,21 @@
+import { ActionForm } from "@/components/forms";
+import { Shell } from "@/components/ui";
+import { importCsv } from "@/lib/actions";
+import { requireUser } from "@/lib/session";
+
+export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
+  const { me, locale, t } = await requireUser((await params).locale, ["admin"]);
+  return (
+    <Shell locale={locale} me={me}>
+      <h1 className="text-2xl font-bold">{t.import}</h1>
+      <section className="card space-y-4">
+        <p>{t.csvHelp}</p>
+        <p>{t.csvAtomic}</p>
+        <ActionForm action={importCsv} locale={locale} submit={t.importBtn} okText={t.imported}>
+          <label className="block space-y-1"><span>{t.csvFile}</span>
+            <input className="field py-2" type="file" name="file" accept=".csv,text/csv" required /></label>
+        </ActionForm>
+      </section>
+    </Shell>
+  );
+}
