@@ -198,7 +198,7 @@ export async function addLesson(_: State, f: FormData): Promise<State> {
   try {
     await db.rpc("add_lesson", { p_course: str(f, "parent"), p_kind: str(f, "kind"), p_title_ar: str(f, "title_ar"), p_title_en: str(f, "title_en"),
       p_body_ar: str(f, "body_ar"), p_body_en: str(f, "body_en"), p_url: str(f, "url"),
-      p_minutes: Number.isInteger(minutes) && minutes > 0 ? minutes : null });
+      p_minutes: Number.isInteger(minutes) && minutes > 0 ? minutes : null, p_file_path: str(f, "file_path") || null });
   } catch { return { error: "failed" }; }
   revalidatePath("/", "layout");
   return { ok: true };

@@ -39,7 +39,7 @@ export type Course = {
 };
 export type Lesson = {
   id: string; course_id: string; sort: number; kind: LessonKind; title_ar: string; title_en: string | null;
-  body_ar: string | null; body_en: string | null; url: string | null; minutes: number | null; approval: Approval;
+  body_ar: string | null; body_en: string | null; url: string | null; minutes: number | null; approval: Approval; file_path: string | null;
 };
 export type Progress = { employee_id: string; lesson_id: string; completed_at: string };
 export type Attendance = "invited" | "attended" | "absent" | "excused";

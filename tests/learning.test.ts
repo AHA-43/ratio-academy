@@ -20,11 +20,13 @@ test("courses: drafts hidden from employees, authoring is admin-only and validat
   await q(ADMIN, "select set_published('course', $1, true)", [c]);
   expect(await count(T1, "courses", `id = '${c}'`)).toBe(1);
   await expect(q(SUP, "select create_course('', 'x', null, null, null)")).rejects.toThrow(/forbidden/);
-  await expect(q(ADMIN, "select add_lesson($1, 'video', 'x', null, null, null, null, 5)", [c])).rejects.toThrow(/url required/);
-  await expect(q(ADMIN, "select add_lesson($1, 'link', 'x', null, null, null, 'http://insecure', 5)", [c])).rejects.toThrow();
-  await expect(q(ADMIN, "select add_lesson($1, 'article', 'x', null, '', null, null, 5)", [c])).rejects.toThrow(/needs text/);
-  await q(ADMIN, "select add_lesson($1, 'article', 'x', null, 'نص', null, null, 5)", [c]);
-  expect(await count(T1, "lessons", `course_id = '${c}'`)).toBe(1);
+  await expect(q(ADMIN, "select add_lesson($1, 'video', 'x', null, null, null, null, 5, null)", [c])).rejects.toThrow(/url required/);
+  await expect(q(ADMIN, "select add_lesson($1, 'link', 'x', null, null, null, 'http://insecure', 5, null)", [c])).rejects.toThrow();
+  await expect(q(ADMIN, "select add_lesson($1, 'article', 'x', null, '', null, null, 5, null)", [c])).rejects.toThrow(/needs text/);
+  await q(ADMIN, "select add_lesson($1, 'article', 'x', null, 'نص', null, null, 5, null)", [c]);
+  await q(ADMIN, "select add_lesson($1, 'document', 'ملف', null, null, null, null, 5, $2)", [c, `lessons/${c}/guide.pdf`]);
+  await expect(q(ADMIN, "select add_lesson($1, 'document', 'x', null, null, null, null, 5, $2)", [c, "lessons/../secret"])).rejects.toThrow();
+  expect(await count(T1, "lessons", `course_id = '${c}'`)).toBe(2);
 });
 test("lesson progress: own only, pending-Quality lessons cannot be completed", async () => {
   await q(T1, "select complete_lesson($1)", [id("103")]);

@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { ActionForm } from "./forms";
 import { Icon, type IconName } from "./icons";
 import { ApprovalBadge, Shell } from "./ui";
+import { FileUpload } from "./file-upload";
+import { isDemo } from "@/lib/db";
 import { addLesson, togglePublish } from "@/lib/actions";
 import { pick } from "@/lib/i18n";
 import type { requireUser } from "@/lib/session";
@@ -45,7 +47,7 @@ export async function CourseEditor({ ctx, id }: { ctx: Ctx; id: string }) {
                 <bdi className="text-slate-500">{i + 1}.</bdi>
                 <span className="grid size-9 place-items-center rounded-xl bg-milk"><Icon name={KIND_ICON[l.kind]} className="size-[18px]" /></span>
                 <span className="min-w-0 flex-1"><span className="block font-semibold">{pick(locale, l.title_ar, l.title_en)}</span>
-                  <span className="text-xs text-slate-500">{t[`kind_${l.kind}`]}{l.minutes ? <> · <bdi>{l.minutes}</bdi> {t.minutes}</> : null}{l.url && <> · <bdi dir="ltr">{l.url}</bdi></>}</span></span>
+                  <span className="text-xs text-slate-500">{t[`kind_${l.kind}`]}{l.minutes ? <> · <bdi>{l.minutes}</bdi> {t.minutes}</> : null}{l.url && <> · <bdi dir="ltr">{l.url}</bdi></>}{l.file_path && <> · {t.attachedFile}</>}</span></span>
                 <ApprovalBadge status={l.approval} t={t} />
               </li>
             ))}
@@ -73,6 +75,8 @@ export async function CourseEditor({ ctx, id }: { ctx: Ctx; id: string }) {
             <label className="space-y-1"><span>{t.url}</span><input name="url" type="url" pattern="https://.*" className="field" dir="ltr" placeholder="https://" /></label>
             <label className="space-y-1"><span>{t.minutes}</span><input name="minutes" type="number" min={1} max={600} className="field" /></label>
           </div>
+          <div className="space-y-1"><p className="text-sm text-slate-600">{t.uploadFile}</p>
+            <FileUpload courseId={c.id} enabled={!isDemo} labels={{ choose: t.uploadFile, uploading: t.uploading, done: t.uploaded, tooBig: t.fileTooBig, failed: t.uploadFailed, demo: t.uploadDemo }} /></div>
         </ActionForm>
       </section>
     </Shell>

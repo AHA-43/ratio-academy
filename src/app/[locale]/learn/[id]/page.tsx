@@ -6,6 +6,7 @@ import { completeLesson } from "@/lib/actions";
 import { pick } from "@/lib/i18n";
 import { coverOf, loadLearning } from "@/lib/learning";
 import { requireUser } from "@/lib/session";
+import { isConfigured, supabase } from "@/lib/db";
 
 const KIND_ICON: Record<string, IconName> = { article: "text", video: "play", document: "file", link: "link" };
 
@@ -23,6 +24,13 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const pending = lesson?.approval === "pending_quality";
   const body = lesson ? pick(locale, lesson.body_ar, lesson.body_en) : "";
   const isVideoFile = lesson?.kind === "video" && /\.(mp4|webm)(\?|$)/i.test(lesson.url ?? "");
+  // Uploaded files live in a private bucket; a one-hour signed link is made for the viewer.
+  let fileUrl: string | null = null;
+  if (lesson?.file_path && !pending && isConfigured) {
+    const { data } = await (await supabase()).storage.from("lesson-files").createSignedUrl(lesson.file_path, 3600);
+    fileUrl = data?.signedUrl ?? null;
+  }
+  const ext = lesson?.file_path?.split(".").pop()?.toLowerCase() ?? "";
 
   return (
     <Shell locale={locale} me={me}>
@@ -77,6 +85,11 @@ export default async function Page({ params, searchParams }: { params: Promise<{
             ) : (
               <>
                 {isVideoFile && <video controls preload="metadata" className="aspect-video w-full rounded-2xl bg-black" src={lesson.url ?? undefined} />}
+                {fileUrl && ["mp4", "webm"].includes(ext) && <video controls preload="metadata" className="aspect-video w-full rounded-2xl bg-black" src={fileUrl} />}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                {fileUrl && ["png", "jpg", "jpeg", "webp"].includes(ext) && <img src={fileUrl} alt={pick(locale, lesson.title_ar, lesson.title_en)} className="w-full rounded-2xl" />}
+                {fileUrl && ext === "pdf" && <iframe src={fileUrl} title={pick(locale, lesson.title_ar, lesson.title_en)} className="h-[70vh] w-full rounded-2xl border border-line" />}
+                {fileUrl && <a href={fileUrl} target="_blank" rel="noopener noreferrer" className="btn-soft gap-2"><Icon name="file" />{t.openFile}</a>}
                 {body && <div className="max-w-[65ch] space-y-4 text-[17px] leading-8 whitespace-pre-line">{body}</div>}
                 {lesson.url && !isVideoFile && (
                   <a href={lesson.url} target="_blank" rel="noopener noreferrer" className="btn gap-2"><Icon name={KIND_ICON[lesson.kind]} />{t.openResource}</a>
