@@ -4,6 +4,12 @@ export const isLocale = (v: string): v is Locale => v === "ar" || v === "en";
 export const dirOf = (l: Locale) => (l === "ar" ? "rtl" : "ltr");
 
 const ar = {
+  role: "الدور", people: "الموظفون", peopleLead: "كل موظفي الأكاديمية: البحث والأدوار والتفعيل والتسجيل في المراحل.", allBranches: "كل الفروع", allRoles: "كل الأدوار",
+  active: "نشط", inactive: "معطّل", activate: "تفعيل", deactivate: "تعطيل", makeSupervisor: "اجعله مشرفًا", makeTrainee: "اجعله متدربًا",
+  profile: "الملف", enroll: "تسجيل في مرحلة", enrollments: "التسجيلات", goals: "خطة التطوير", goalsLead: "أهداف بمواعيد، مثل خطة 30/60/90 يومًا.",
+  addGoal: "إضافة هدف", goalTitle: "الهدف", dueDate: "الموعد", markGoalDone: "أنجزته", reopen: "إعادة فتح", drop: "إلغاء الهدف",
+  goal_open: "مفتوح", goal_done: "منجز", goal_dropped: "ملغى", overdue: "متأخر", noGoals: "لا أهداف بعد.", results: "نتيجة",
+  prev: "السابق", next: "التالي", page: "صفحة", lessonsCompleted: "دروس مكتملة", sessionsAttended: "جلسات حضرها", employeeNo2: "الرقم",
   overview: "نظرة عامة", learn: "التعلّم", sessions: "الجلسات", reports: "التقارير", more: "المزيد", notificationsTitle: "الإشعارات",
   noNotifications: "لا إشعارات جديدة.", markAllRead: "تعليم الكل كمقروء", commandHint: "ابحث أو انتقل إلى…", commandEmpty: "لا نتائج.",
   quickActions: "إجراءات سريعة", goTo: "انتقال", menu: "القائمة", closeMenu: "إغلاق", account: "الحساب",
@@ -84,6 +90,12 @@ const ar = {
 };
 export type Dict = typeof ar;
 const en: Dict = {
+  role: "Role", people: "People", peopleLead: "Everyone in the academy: search, roles, activation and stage enrolment.", allBranches: "All branches", allRoles: "All roles",
+  active: "Active", inactive: "Inactive", activate: "Activate", deactivate: "Deactivate", makeSupervisor: "Make supervisor", makeTrainee: "Make trainee",
+  profile: "Profile", enroll: "Enrol in a stage", enrollments: "Enrolments", goals: "Development plan", goalsLead: "Goals with due dates, such as a 30/60/90-day plan.",
+  addGoal: "Add goal", goalTitle: "Goal", dueDate: "Due", markGoalDone: "Done", reopen: "Reopen", drop: "Drop goal",
+  goal_open: "Open", goal_done: "Done", goal_dropped: "Dropped", overdue: "Overdue", noGoals: "No goals yet.", results: "results",
+  prev: "Previous", next: "Next", page: "Page", lessonsCompleted: "Lessons completed", sessionsAttended: "Sessions attended", employeeNo2: "No.",
   overview: "Overview", learn: "Learning", sessions: "Sessions", reports: "Reports", more: "More", notificationsTitle: "Notifications",
   noNotifications: "No new notifications.", markAllRead: "Mark all as read", commandHint: "Search or jump to…", commandEmpty: "No results.",
   quickActions: "Quick actions", goTo: "Go to", menu: "Menu", closeMenu: "Close", account: "Account",

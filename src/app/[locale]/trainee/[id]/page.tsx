@@ -34,7 +34,10 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   return (
     <Shell locale={locale} me={me}>
       <Link href={`/${locale}/team`} className="hover:underline">{t.back}</Link>
-      <h1 className="text-2xl font-bold">{pick(locale, e.employee.full_name_ar, e.employee.full_name_en)}</h1>
+      <div className="flex flex-wrap items-center gap-3">
+        <h1 className="text-2xl font-bold">{pick(locale, e.employee.full_name_ar, e.employee.full_name_en)}</h1>
+        <Link href={`/${locale}/people/${e.employee_id}`} className="btn-soft ms-auto gap-2"><Icon name="person" className="size-[18px]" />{t.profile} · {t.goals}</Link>
+      </div>
       <DraftNotice settings={settings} t={t} />
       <EnrollmentCard e={e} settings={settings} locale={locale} mode="assess" />
       <section className="grid gap-4 md:grid-cols-2">

@@ -8,7 +8,8 @@ import type { Db } from "@/lib/db";
 import { pick, type Dict, type Locale } from "@/lib/i18n";
 import { coverOf, loadLearning } from "@/lib/learning";
 import { loadEnrollments, requireUser } from "@/lib/session";
-import type { Assessment, Attendee, Branch, Certificate, Course, Employee, Region, TrainingSession } from "@/lib/types";
+import type { Assessment, Attendee, Branch, Certificate, Course, Employee, Goal, Region, TrainingSession } from "@/lib/types";
+import { Goals } from "@/components/goals";
 
 function greeting(t: Dict) {
   const h = Number(new Intl.DateTimeFormat("en", { timeZone: "Asia/Riyadh", hour: "numeric", hourCycle: "h23" }).format(new Date()));
@@ -148,8 +149,9 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const { db, me, locale, t } = await requireUser((await params).locale);
   if (me.role !== "trainee") return <Shell locale={locale} me={me}><Overview db={db} me={me} locale={locale} t={t} /></Shell>;
 
-  const [{ list, settings }, learning, ses, certs] = await Promise.all([
-    loadEnrollments(db, { employee_id: me.id }), loadLearning(db, me.id, me.role), sessionsData(db), db.select<Certificate>("certificates")]);
+  const [{ list, settings }, learning, ses, certs, goals] = await Promise.all([
+    loadEnrollments(db, { employee_id: me.id }), loadLearning(db, me.id, me.role), sessionsData(db), db.select<Certificate>("certificates"),
+    db.select<Goal>("development_goals", { employee_id: me.id })]);
   const mine = ses.upcoming.filter((s) => ses.attendees.some((a) => a.session_id === s.id && a.employee_id === me.id));
   const r = learning.resume;
   return (
@@ -168,6 +170,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       ))}
       {list.length ? list.map((e) => <EnrollmentCard key={e.id} e={e} settings={settings} locale={locale} mode="self" />)
         : <p className="card">{t.noEnrollment}</p>}
+      {goals.length > 0 && <Goals goals={goals} locale={locale} employeeId={me.id} canManage={false} isOwner />}
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="space-y-3">
           <div className="flex items-center"><h2 className="text-xl font-bold">{t.continueLearning}</h2><Link href={`/${locale}/learn`} className="ms-auto text-sm font-semibold text-corn hover:underline">{t.library}</Link></div>

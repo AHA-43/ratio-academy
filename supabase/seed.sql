@@ -78,3 +78,8 @@ insert into session_attendees (session_id, employee_id) select '00000000-0000-40
   from employees where employee_no in ('DEMO-003', 'DEMO-004', 'DEMO-005');
 insert into notifications (employee_id, kind, title_ar, title_en, link) values
   ('00000000-0000-4000-8000-000000000003', 'session', 'دعوة لجلسة تدريب: جلسة تدريب وهمية', 'Training session invite: Fake training session', '/sessions');
+
+-- Fake development goals for the demo.
+insert into development_goals (employee_id, title_ar, title_en, due_date, created_by) values
+  ('00000000-0000-4000-8000-000000000003', 'هدف وهمي 1', 'Fake goal 1', current_date + 7, '00000000-0000-4000-8000-000000000002'),
+  ('00000000-0000-4000-8000-000000000003', 'هدف وهمي 2', 'Fake goal 2', current_date + 30, '00000000-0000-4000-8000-000000000002');

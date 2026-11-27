@@ -13,7 +13,7 @@ export function navFor(role: Role, t: Dict): { items: NavItem[]; primary: number
   if (role === "trainee") return { items: [home, learn, sessions], primary: 3 };
   if (role === "supervisor") return { items: [home, team, sessions, learn], primary: 4 };
   return {
-    items: [home, team, { href: "/reports", label: t.reports, icon: "chart" }, sessions, learn,
+    items: [home, team, { href: "/reports", label: t.reports, icon: "chart" }, sessions, { href: "/people", label: t.people, icon: "person" }, learn,
       { href: "/content", label: t.content, icon: "layers" }, { href: "/approvals", label: t.approvals, icon: "badge" },
       { href: "/import", label: t.import, icon: "upload" }, { href: "/settings", label: t.settings, icon: "sliders" }],
     primary: 4,

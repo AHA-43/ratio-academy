@@ -138,6 +138,15 @@ assert.match(await main(), /لا توجد شهادة/);
 await as("3");
 assert.match(await main(), /شهادة إتمام/);
 
+// Development plan: the trainee completes a goal; the admin sees the people directory.
+await as("3");
+await p.locator('main button[aria-label="أنجزته"]').first().click();
+await p.waitForSelector("main >> text=1 / 2");
+await as("1", "/ar/people?q=DEMO-004");
+assert.match(await main(), /متدرب وهمي 2/);
+assert.doesNotMatch(await main(), /متدرب وهمي 3/);
+await shot("people");
+
 // Overview and reports for the admin, the skills matrix for the supervisor.
 await as("1", "/ar");
 assert.match(await main(), /يحتاج انتباهك/);

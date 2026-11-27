@@ -54,3 +54,8 @@ export type Notification = {
 export type Certificate = {
   id: string; code: string; enrollment_id: string; issued_by: string; issued_at: string; revoked_at: string | null; revoke_reason: string | null;
 };
+export type GoalStatus = "open" | "done" | "dropped";
+export type Goal = {
+  id: string; employee_id: string; title_ar: string; title_en: string | null; due_date: string | null; status: GoalStatus;
+  created_by: string; created_at: string; done_at: string | null;
+};

@@ -263,3 +263,38 @@ export async function revokeCertificate(_: State, f: FormData): Promise<State> {
   revalidatePath("/", "layout");
   return { ok: true };
 }
+
+export async function addGoal(_: State, f: FormData): Promise<State> {
+  const { db } = await requireUser(loc(f), ["supervisor", "admin"]);
+  try {
+    await db.rpc("add_goal", { p_employee: str(f, "employee"), p_title_ar: str(f, "title_ar"), p_title_en: str(f, "title_en"), p_due: str(f, "due") || null });
+  } catch { return { error: "failed" }; }
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+export async function setGoalStatus(f: FormData) {
+  const { db } = await requireUser(loc(f));
+  await db.rpc("set_goal_status", { p_goal: str(f, "goal"), p_status: str(f, "status") });
+  revalidatePath("/", "layout");
+}
+
+export async function setEmployeeActive(f: FormData) {
+  const { db } = await requireUser(loc(f), ["admin"]);
+  await db.rpc("set_employee_active", { p_employee: str(f, "employee"), p_active: str(f, "active") === "1" });
+  revalidatePath("/", "layout");
+}
+
+export async function setEmployeeRole(f: FormData) {
+  const { db } = await requireUser(loc(f), ["admin"]);
+  await db.rpc("set_employee_role", { p_employee: str(f, "employee"), p_role: str(f, "role") });
+  revalidatePath("/", "layout");
+}
+
+export async function enrollEmployee(_: State, f: FormData): Promise<State> {
+  const { db } = await requireUser(loc(f), ["admin"]);
+  try { await db.rpc("enroll_employee", { p_employee: str(f, "employee"), p_stage: str(f, "stage"), p_start: str(f, "start") }); }
+  catch { return { error: "failed" }; }
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
