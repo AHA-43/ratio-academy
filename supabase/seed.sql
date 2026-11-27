@@ -3,12 +3,17 @@ insert into branches (id, code, name_ar, name_en, is_demo) values
   ('00000000-0000-4000-8000-0000000000b1', 'DEMO-01', 'فرع وهمي 1', 'Fake Branch 1', true),
   ('00000000-0000-4000-8000-0000000000b2', 'DEMO-02', 'فرع وهمي 2', 'Fake Branch 2', true);
 
+insert into regions (id, code, name_ar, name_en, is_demo) values
+  ('00000000-0000-4000-8000-0000000000a9', 'DEMO-R1', 'منطقة وهمية', 'Fake Region', true);
+update branches set region_id = '00000000-0000-4000-8000-0000000000a9' where is_demo;
+
 insert into employees (id, employee_no, full_name_ar, full_name_en, email, role, branch_id, is_demo) values
   ('00000000-0000-4000-8000-000000000001', 'DEMO-001', 'مسؤول وهمي', 'Fake Admin', 'admin@example.com', 'admin', '00000000-0000-4000-8000-0000000000b1', true),
   ('00000000-0000-4000-8000-000000000002', 'DEMO-002', 'مشرف وهمي', 'Fake Supervisor', 'supervisor@example.com', 'supervisor', '00000000-0000-4000-8000-0000000000b1', true),
   ('00000000-0000-4000-8000-000000000003', 'DEMO-003', 'متدرب وهمي 1', 'Fake Trainee 1', 'trainee1@example.com', 'trainee', '00000000-0000-4000-8000-0000000000b1', true),
   ('00000000-0000-4000-8000-000000000004', 'DEMO-004', 'متدرب وهمي 2', 'Fake Trainee 2', 'trainee2@example.com', 'trainee', '00000000-0000-4000-8000-0000000000b1', true),
   ('00000000-0000-4000-8000-000000000005', 'DEMO-005', 'متدرب وهمي 3', 'Fake Trainee 3', 'trainee3@example.com', 'trainee', '00000000-0000-4000-8000-0000000000b1', true),
+  ('00000000-0000-4000-8000-000000000007', 'DEMO-007', 'مدير إقليمي وهمي', 'Fake Regional Manager', 'regional@example.com', 'supervisor', '00000000-0000-4000-8000-0000000000b1', true),
   ('00000000-0000-4000-8000-000000000006', 'DEMO-006', 'متدرب وهمي 4 (فرع آخر)', 'Fake Trainee 4 (other branch)', 'trainee4@example.com', 'trainee', '00000000-0000-4000-8000-0000000000b2', true);
 
 insert into enrollments (id, employee_id, stage_code, start_date, course_days)
@@ -49,3 +54,4 @@ from field_assessments a, checklist_items i where i.approval <> 'pending_quality
 
 -- Fake demo admin may approve, only so the approvals screen can be shown. Real approvers are set in the database.
 update employees set can_approve = true where id = '00000000-0000-4000-8000-000000000001';
+update employees set scope_region_id = '00000000-0000-4000-8000-0000000000a9' where employee_no = 'DEMO-007';

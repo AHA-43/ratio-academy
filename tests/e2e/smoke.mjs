@@ -89,6 +89,15 @@ await shot("approvals");
 assert.match(await main(), /مسؤول وهمي/); // the log names who decided
 await as("2", "/ar/approvals");
 await p.waitForURL(/\/ar$|\/ar\/team/); // supervisors cannot open it
+// Branch import with regions, then the regional supervisor sees both branches' trainees.
+await as("1", "/ar/import");
+await p.setInputFiles("input[type=file] >> nth=1", { name: "branches.csv", mimeType: "text/csv", buffer: Buffer.from("code,name_ar,region_code,region_name_ar\nDEMO-21,فرع وهمي 21,DEMO-R3,منطقة وهمية 3") });
+await p.click("main section.card >> nth=1 >> button.btn");
+await p.waitForSelector("text=تم استيراد الفروع: 1");
+await as("1", "/ar/settings");
+assert.match(await main(), /منطقة وهمية 3/);
+await as("7", "/ar/team");
+assert.match(await main(), /متدرب وهمي 4/);
 assert.deepEqual(problems, []);
 await b.close();
 console.log("smoke ok");

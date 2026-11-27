@@ -66,10 +66,10 @@ test("import: admin only, atomic, repeatable, cannot touch admins", async () => 
   const run = (u: string, rows: unknown[]) => q(u, "select import_employees($1)", [JSON.stringify(rows)]);
   await expect(run(SUP, [row])).rejects.toThrow(/forbidden/);
   await expect(run(ADMIN, [row, { ...row, employee_no: "X2", branch_code: "nope" }])).rejects.toThrow(/unknown branch/);
-  expect(await count(ADMIN, "employees")).toBe(6);
-  await run(ADMIN, [row]);
-  await run(ADMIN, [row]);
   expect(await count(ADMIN, "employees")).toBe(7);
+  await run(ADMIN, [row]);
+  await run(ADMIN, [row]);
+  expect(await count(ADMIN, "employees")).toBe(8);
   expect(await count(ADMIN, "enrollments")).toBe(5);
   await expect(run(ADMIN, [{ ...row, employee_no: "DEMO-001" }])).rejects.toThrow(/admin/);
   await expect(run(ADMIN, [{ ...row, role: "admin" }])).rejects.toThrow(/invalid role/);

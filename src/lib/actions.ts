@@ -2,11 +2,11 @@
 import { revalidatePath } from "next/cache";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { validateEmployees, type CsvError } from "./csv";
+import { validateBranches, validateEmployees, type CsvError } from "./csv";
 import { DEMO_COOKIE, isConfigured, isDemo, supabase } from "./db";
 import { isLocale } from "./i18n";
 import { requireUser } from "./session";
-import type { Branch, Item } from "./types";
+import type { Branch, Item, Region } from "./types";
 
 export type State = { ok?: boolean; error?: string; count?: number; errors?: CsvError[] };
 const str = (f: FormData, k: string) => { const v = f.get(k); return typeof v === "string" ? v.trim() : ""; };
@@ -155,6 +155,28 @@ export async function recordDecision(_: State, f: FormData): Promise<State> {
   try {
     await db.rpc("record_approval", { p_type: str(f, "type"), p_id: str(f, "id"), p_decision: str(f, "decision"), p_note: str(f, "note") });
   } catch { return { error: "failed" }; }
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+export async function importBranchesCsv(_: State, f: FormData): Promise<State> {
+  const { db } = await requireUser(loc(f), ["admin"]);
+  const file = f.get("file");
+  if (!(file instanceof File) || !file.size) return { error: "failed" };
+  const regions = await db.select<Region>("regions");
+  const { rows, errors } = validateBranches(await file.text(), regions.map((r) => r.code));
+  if (errors.length) return { errors };
+  try {
+    const count = await db.rpc<number>("import_branches", { p_rows: rows });
+    revalidatePath("/", "layout");
+    return { ok: true, count };
+  } catch { return { error: "failed" }; }
+}
+
+export async function setRegionScope(_: State, f: FormData): Promise<State> {
+  const { db } = await requireUser(loc(f), ["admin"]);
+  try { await db.rpc("set_region_scope", { p_employee_no: str(f, "employee_no"), p_region_code: str(f, "region") }); }
+  catch { return { error: "failed" }; }
   revalidatePath("/", "layout");
   return { ok: true };
 }

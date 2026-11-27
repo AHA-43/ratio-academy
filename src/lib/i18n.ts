@@ -4,6 +4,9 @@ export const isLocale = (v: string): v is Locale => v === "ar" || v === "en";
 export const dirOf = (l: Locale) => (l === "ar" ? "rtl" : "ltr");
 
 const ar = {
+  regions: "المناطق", region: "المنطقة", noRegion: "بدون منطقة", importBranches: "استيراد الفروع", importedBranches: "تم استيراد الفروع:",
+  branchesCsvHelp: "الأعمدة المطلوبة: code, name_ar. الاختيارية: name_en, region_code, region_name_ar, region_name_en. المنطقة الجديدة تحتاج region_name_ar مرة واحدة في الملف.",
+  regionalScope: "مدير إقليمي", regionalScopeHelp: "أعطِ مشرفًا صلاحية رؤية كل فروع منطقة. اترك المنطقة فارغة لإلغائها.", employeeNo: "الرقم الوظيفي",
   app: "أكاديمية ريشيو للقهوة", academy: "الأكاديمية", loginLead: "منصة التدريب والجاهزية لفرق ريشيو", loginHint: "ادخل بالبريد المسجّل لدى الأكاديمية",
   demo: "وضع تجريبي: جميع البيانات والأسماء والأسئلة وهمية",
   draftCriteria: "معايير النجاح مسودة غير معتمدة",
@@ -52,6 +55,9 @@ const ar = {
 };
 export type Dict = typeof ar;
 const en: Dict = {
+  regions: "Regions", region: "Region", noRegion: "No region", importBranches: "Import branches", importedBranches: "Branches imported:",
+  branchesCsvHelp: "Required columns: code, name_ar. Optional: name_en, region_code, region_name_ar, region_name_en. A new region needs region_name_ar once in the file.",
+  regionalScope: "Regional manager", regionalScopeHelp: "Give a supervisor visibility over every branch in a region. Leave the region empty to remove it.", employeeNo: "Employee no.",
   app: "Ratio Coffee Academy", academy: "Academy", loginLead: "Ratio's training and readiness platform", loginHint: "Sign in with the email registered with the academy",
   demo: "Demo mode: all data, names and questions are fake",
   draftCriteria: "Pass criteria are an unapproved draft",

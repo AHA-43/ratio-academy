@@ -1,6 +1,6 @@
 import { ActionForm } from "@/components/forms";
 import { Shell } from "@/components/ui";
-import { importCsv } from "@/lib/actions";
+import { importBranchesCsv, importCsv } from "@/lib/actions";
 import { requireUser } from "@/lib/session";
 
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
@@ -12,6 +12,15 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         <p>{t.csvHelp}</p>
         <p>{t.csvAtomic}</p>
         <ActionForm action={importCsv} locale={locale} submit={t.importBtn} okText={t.imported}>
+          <label className="block space-y-1"><span>{t.csvFile}</span>
+            <input className="field py-2" type="file" name="file" accept=".csv,text/csv" required /></label>
+        </ActionForm>
+      </section>
+      <section className="card space-y-4">
+        <h2 className="text-xl font-bold">{t.importBranches}</h2>
+        <p>{t.branchesCsvHelp}</p>
+        <p>{t.csvAtomic}</p>
+        <ActionForm action={importBranchesCsv} locale={locale} submit={t.importBtn} okText={t.importedBranches}>
           <label className="block space-y-1"><span>{t.csvFile}</span>
             <input className="field py-2" type="file" name="file" accept=".csv,text/csv" required /></label>
         </ActionForm>

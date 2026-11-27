@@ -1,9 +1,10 @@
 export type Role = "trainee" | "supervisor" | "admin";
 export type Approval = "draft" | "pending_quality" | "approved";
-export type Branch = { id: string; code: string; name_ar: string; name_en: string | null };
+export type Region = { id: string; code: string; name_ar: string; name_en: string | null };
+export type Branch = { id: string; code: string; name_ar: string; name_en: string | null; region_id: string | null };
 export type Employee = {
   id: string; employee_no: string; auth_user_id: string | null; full_name_ar: string; full_name_en: string | null;
-  email: string | null; role: Role; branch_id: string; is_active: boolean; can_approve: boolean;
+  email: string | null; role: Role; branch_id: string; is_active: boolean; can_approve: boolean; scope_region_id: string | null;
 };
 export type Stage = { code: string; sort: number; name_ar: string; name_en: string };
 export type Domain = { code: string; name_ar: string | null; name_en: string | null; approval: Approval };
