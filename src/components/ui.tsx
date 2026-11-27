@@ -1,62 +1,11 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
-import { signOut, switchDemoUser } from "@/lib/actions";
-import { demoUsers, isDemo } from "@/lib/db";
 import { dicts, pick, type Dict, type Locale } from "@/lib/i18n";
 import type { Readiness } from "@/lib/readiness";
 import type { EnrollmentView } from "@/lib/session";
-import type { Approval, Employee, Settings } from "@/lib/types";
+import type { Approval, Settings } from "@/lib/types";
 import { Journey, Ring } from "./viz";
 
-export async function Shell({ locale, me, children }: { locale: Locale; me?: Employee; children: ReactNode }) {
-  const t = dicts[locale];
-  const other = locale === "ar" ? "en" : "ar";
-  const users = await demoUsers();
-  const links = !me ? [] : me.role === "trainee" ? [["", t.home]]
-    : me.role === "supervisor" ? [["/team", t.team]]
-    : [["/team", t.team], ["/content", t.content], ["/approvals", t.approvals], ["/import", t.import], ["/settings", t.settings]];
-  return (
-    <>
-      {isDemo && <p className="bg-camel px-4 py-2 text-center text-sm font-semibold text-white">{t.demo}</p>}
-      <header className="sticky top-0 z-10 bg-navy/95 text-white backdrop-blur">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-5 gap-y-1 px-4 py-2">
-          <Link href={`/${locale}`} className="flex items-center gap-3" aria-label={t.app}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={locale === "ar" ? "/brand/arabic-white.png" : "/brand/latin-white.png"} alt="" width={116} height={36} className="h-9 w-auto" />
-            <span className="h-5 w-px bg-white/30" aria-hidden /><span className="text-sm font-semibold tracking-wide text-white/85">{t.academy}</span>
-          </Link>
-          <nav className="flex flex-wrap gap-x-4">
-            {links.map(([href, label]) => <Link key={href} href={`/${locale}${href}`} className="rounded-lg px-2 py-2 text-white/85 hover:bg-white/10 hover:text-white">{label}</Link>)}
-          </nav>
-          <div className="ms-auto flex items-center gap-4">
-            <Link href={`/${other}`} lang={other} className="py-2 hover:underline">{other === "ar" ? "العربية" : "English"}</Link>
-            {me && !isDemo && (
-              <form action={signOut}><input type="hidden" name="locale" value={locale} /><button className="cursor-pointer py-2 hover:underline">{t.logout}</button></form>
-            )}
-          </div>
-        </div>
-      </header>
-      {isDemo && (
-        <form action={switchDemoUser} className="mx-auto flex max-w-5xl flex-wrap items-center gap-2 px-4 pt-4">
-          <input type="hidden" name="locale" value={locale} />
-          <label htmlFor="demo-user" className="text-sm">{t.demoUser}</label>
-          <select key={me?.id} id="demo-user" name="user" defaultValue={me?.id} className="field w-auto! max-w-full">
-            {users.map((u) => <option key={u.id} value={u.id}>{pick(locale, u.full_name_ar, u.full_name_en)} ({u.role})</option>)}
-          </select>
-          <button className="btn-soft">{t.view}</button>
-        </form>
-      )}
-      <main className="mx-auto max-w-5xl space-y-5 px-4 py-6 [&>*]:rise">{children}</main>
-      <footer className="mt-10 bg-navy text-white/80">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-4 px-4 py-6 text-sm">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/roundel-white.png" alt="Ratio Coffee" width={64} height={64} className="size-16" />
-          <p>{t.app}</p>
-        </div>
-      </footer>
-    </>
-  );
-}
+export { Shell } from "./shell";
 
 export function ApprovalBadge({ status, t }: { status: Approval; t: Dict }) {
   const [label, cls] = status === "approved" ? [t.approved, "bg-green-100 text-royal"]

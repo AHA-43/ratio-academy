@@ -5,11 +5,14 @@ import { ApprovalBadge, Shell } from "@/components/ui";
 import { addItem, addQuestion, togglePublish } from "@/lib/actions";
 import { pick } from "@/lib/i18n";
 import { requireUser } from "@/lib/session";
+import { CourseEditor } from "@/components/course-editor";
 import type { Content, Domain, Item, Question } from "@/lib/types";
 
 export default async function Page({ params }: { params: Promise<{ locale: string; kind: string; id: string }> }) {
   const p = await params;
-  const { db, me, locale, t } = await requireUser(p.locale, ["admin"]);
+  const ctx = await requireUser(p.locale, ["admin"]);
+  const { db, me, locale, t } = ctx;
+  if (p.kind === "course") return <CourseEditor ctx={ctx} id={p.id} />;
   if (p.kind !== "theory_test" && p.kind !== "checklist") notFound();
   const isTest = p.kind === "theory_test";
   const [parent] = await db.select<Content>(isTest ? "theory_tests" : "checklists", { id: p.id });

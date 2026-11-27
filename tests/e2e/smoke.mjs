@@ -70,7 +70,7 @@ assert.match(p.url(), /\/ar$/); // trainee redirected
 // Content authoring and approvals, as the fake admin.
 await as("1", "/ar/content");
 await p.click("text=+ اختبار نظري جديد");
-await p.fill("input[name=title_ar]", "اختبار وهمي جديد");
+await p.fill("main details[open] input[name=title_ar]", "اختبار وهمي جديد");
 await p.click("main details[open] button.btn");
 await p.waitForURL(/content\/theory_test\//);
 await p.fill("textarea[name=prompt_ar]", "سؤال وهمي جديد");
@@ -98,6 +98,57 @@ await as("1", "/ar/settings");
 assert.match(await main(), /منطقة وهمية 3/);
 await as("7", "/ar/team");
 assert.match(await main(), /متدرب وهمي 4/);
+// Learning: the trainee finishes a lesson.
+await as("3", `/ar/learn/${id("c5")}?l=${id("103")}`);
+await p.click("text=أنهيت هذا الدرس");
+await p.waitForSelector("main >> text=مكتمل");
+await shot("lesson");
+
+// Sessions: the supervisor marks attendance.
+await as("2", `/ar/sessions/${id("5e1")}`);
+await p.locator("main li", { hasText: "متدرب وهمي 1" }).locator("button", { hasText: "حضر" }).click();
+await p.waitForSelector('main li:has-text("متدرب وهمي 1") button[aria-pressed="true"]');
+await shot("session");
+
+// Certificate: full marks, approved criteria, issue, then verify publicly.
+await as("3");
+await p.click("text=إعادة الاختبار");
+await p.waitForURL(/test/);
+for (const n of [1, 2, 3, 4, 5]) await p.check(`[name="q_${id("f00" + n)}"][value="b"]`);
+await p.click("main button.btn");
+await p.waitForURL(/\/ar$/);
+await as("1", `/ar/assess/${id("c1")}?e=${id("e3")}`);
+for (let n = 1; n <= 10; n++) await p.check(`[name="r_${id("d0" + String(n).padStart(2, "0"))}"][value="meets"]`);
+await p.click("main button.btn");
+await p.waitForURL(/trainee/);
+await as("1", "/ar/approvals");
+await p.locator("main .card", { hasText: "معايير النجاح" }).first().locator("button[value=approved]").click();
+await p.waitForTimeout(800);
+await as("1", `/ar/trainee/${id("e3")}`);
+await p.click("text=إصدار الشهادة");
+await p.waitForSelector("main >> text=رمز التحقق");
+const code = (await p.locator("main bdi.font-mono").innerText()).trim();
+await p.click("text=عرض الشهادة");
+await p.waitForURL(/certificate/);
+await shot("certificate");
+await p.goto(`${base}/ar/verify?code=${code}`, { waitUntil: "networkidle" });
+assert.match(await main(), /الشهادة صحيحة/);
+await p.goto(`${base}/ar/verify?code=WRONG`, { waitUntil: "networkidle" });
+assert.match(await main(), /لا توجد شهادة/);
+await as("3");
+assert.match(await main(), /شهادة إتمام/);
+
+// Overview and reports for the admin, the skills matrix for the supervisor.
+await as("1", "/ar");
+assert.match(await main(), /يحتاج انتباهك/);
+await as("1", "/ar/reports");
+assert.match(await main(), /أكثر بنود الفحص تعثرًا/);
+const csv = await (await p.request.get(`${base}/ar/reports/export`)).text();
+assert.match(csv, /^\uFEFF"employee_no"/);
+await as("2", "/ar/team?view=matrix");
+assert.match(await main(), /مصفوفة المهارات/);
+await shot("matrix");
+
 assert.deepEqual(problems, []);
 await b.close();
 console.log("smoke ok");

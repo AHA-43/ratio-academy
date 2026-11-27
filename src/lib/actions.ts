@@ -93,7 +93,7 @@ export async function submitAssessment(_: State, f: FormData): Promise<State> {
   redirect(`/${locale}/trainee/${enrollment}`);
 }
 
-const KINDS = ["theory_test", "checklist"];
+const KINDS = ["theory_test", "checklist", "course"];
 
 export async function saveDomain(_: State, f: FormData): Promise<State> {
   const { db } = await requireUser(loc(f), ["admin"]);
@@ -176,6 +176,89 @@ export async function importBranchesCsv(_: State, f: FormData): Promise<State> {
 export async function setRegionScope(_: State, f: FormData): Promise<State> {
   const { db } = await requireUser(loc(f), ["admin"]);
   try { await db.rpc("set_region_scope", { p_employee_no: str(f, "employee_no"), p_region_code: str(f, "region") }); }
+  catch { return { error: "failed" }; }
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+export async function createCourse(_: State, f: FormData): Promise<State> {
+  const { db, locale } = await requireUser(loc(f), ["admin"]);
+  let id: string;
+  try {
+    id = await db.rpc<string>("create_course", { p_stage: str(f, "stage"), p_title_ar: str(f, "title_ar"), p_title_en: str(f, "title_en"),
+      p_summary_ar: str(f, "summary_ar"), p_summary_en: str(f, "summary_en") });
+  } catch { return { error: "failed" }; }
+  revalidatePath("/", "layout");
+  redirect(`/${locale}/content/course/${id}`);
+}
+
+export async function addLesson(_: State, f: FormData): Promise<State> {
+  const { db } = await requireUser(loc(f), ["admin"]);
+  const minutes = Number(str(f, "minutes"));
+  try {
+    await db.rpc("add_lesson", { p_course: str(f, "parent"), p_kind: str(f, "kind"), p_title_ar: str(f, "title_ar"), p_title_en: str(f, "title_en"),
+      p_body_ar: str(f, "body_ar"), p_body_en: str(f, "body_en"), p_url: str(f, "url"),
+      p_minutes: Number.isInteger(minutes) && minutes > 0 ? minutes : null });
+  } catch { return { error: "failed" }; }
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+export async function completeLesson(f: FormData) {
+  const { db } = await requireUser(loc(f));
+  await db.rpc("complete_lesson", { p_lesson: str(f, "lesson") });
+  revalidatePath("/", "layout");
+}
+
+export async function createSession(_: State, f: FormData): Promise<State> {
+  const { db, locale } = await requireUser(loc(f), ["supervisor", "admin"]);
+  // datetime-local inputs carry Riyadh wall time.
+  const at = (k: string) => (str(f, k) ? `${str(f, k)}:00+03:00` : "");
+  const cap = Number(str(f, "capacity"));
+  let id: string;
+  try {
+    id = await db.rpc<string>("create_session", { p_title_ar: str(f, "title_ar"), p_title_en: str(f, "title_en"),
+      p_course: str(f, "course") || null, p_branch: str(f, "branch") || null, p_location: str(f, "location"),
+      p_starts: at("starts"), p_ends: at("ends"), p_capacity: Number.isInteger(cap) && cap > 0 ? cap : null });
+  } catch { return { error: "failed" }; }
+  revalidatePath("/", "layout");
+  redirect(`/${locale}/sessions/${id}`);
+}
+
+export async function inviteToSession(_: State, f: FormData): Promise<State> {
+  const { db } = await requireUser(loc(f), ["supervisor", "admin"]);
+  const ids = f.getAll("emp").filter((v): v is string => typeof v === "string" && v.length > 0);
+  if (!ids.length) return { error: "failed" };
+  try {
+    const count = await db.rpc<number>("invite_to_session", { p_session: str(f, "session"), p_employees: ids });
+    revalidatePath("/", "layout");
+    return { ok: true, count };
+  } catch { return { error: "failed" }; }
+}
+
+export async function markAttendance(f: FormData) {
+  const { db } = await requireUser(loc(f), ["supervisor", "admin"]);
+  await db.rpc("mark_attendance", { p_session: str(f, "session"), p_employee: str(f, "employee"), p_status: str(f, "status") });
+  revalidatePath("/", "layout");
+}
+
+export async function markAllRead(f: FormData) {
+  const { db } = await requireUser(loc(f));
+  await db.rpc("mark_notifications_read");
+  revalidatePath("/", "layout");
+}
+
+export async function issueCertificate(_: State, f: FormData): Promise<State> {
+  const { db } = await requireUser(loc(f), ["admin"]);
+  try { await db.rpc("issue_certificate", { p_enrollment: str(f, "enrollment") }); }
+  catch { return { error: "failed" }; }
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+export async function revokeCertificate(_: State, f: FormData): Promise<State> {
+  const { db } = await requireUser(loc(f), ["admin"]);
+  try { await db.rpc("revoke_certificate", { p_certificate: str(f, "certificate"), p_reason: str(f, "reason") }); }
   catch { return { error: "failed" }; }
   revalidatePath("/", "layout");
   return { ok: true };

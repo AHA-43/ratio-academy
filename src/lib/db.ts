@@ -1,5 +1,6 @@
 import "server-only";
 import { createServerClient } from "@supabase/ssr";
+import { createClient } from "@supabase/supabase-js";
 import type { PGlite } from "@electric-sql/pglite";
 import { cookies } from "next/headers";
 import { cache } from "react";
@@ -87,7 +88,8 @@ export const getDb = cache(async (): Promise<Db | null> => {
   };
 });
 /** Stable paging column for tables without an id. */
-const ORDER: Record<string, string[]> = { stages: ["code"], domains: ["code"], field_results: ["assessment_id", "item_id"], question_keys: ["question_id"] };
+const ORDER: Record<string, string[]> = { stages: ["code"], domains: ["code"], field_results: ["assessment_id", "item_id"], question_keys: ["question_id"],
+  lesson_progress: ["employee_id", "lesson_id"], session_attendees: ["session_id", "employee_id"] };
 
 /** Every fake person, for the demo switcher only. */
 export async function demoUsers() {
@@ -95,4 +97,22 @@ export async function demoUsers() {
   const pg = await demoDb();
   return (await pg.query<{ id: string; full_name_ar: string; full_name_en: string; role: string }>(
     "select id, full_name_ar, full_name_en, role::text from employees where is_demo order by employee_no")).rows;
+}
+
+/** Calls a function granted to anonymous visitors, such as the public certificate check. */
+export async function publicRpc<T>(fn: string, args: Record<string, unknown>): Promise<T | null> {
+  if (isDemo) {
+    const pg = await demoDb();
+    const keys = Object.keys(args);
+    const call = keys.map((k, i) => `${ident(k)} => $${i + 1}`).join(", ");
+    return pg.transaction(async (tx) => {
+      await tx.exec("set local role anon");
+      return (await tx.query<{ r: T }>(`select ${ident(fn)}(${call}) r`, Object.values(args))).rows[0]?.r ?? null;
+    });
+  }
+  if (!isConfigured) return null;
+  const client = createClient(url!, key!, { auth: { persistSession: false } });
+  const { data, error } = await client.rpc(fn, args);
+  if (error) throw new Error(error.message);
+  return data as T;
 }

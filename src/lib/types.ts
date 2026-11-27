@@ -32,3 +32,25 @@ export type FieldResult = { assessment_id: string; item_id: string; result: "mee
 export type ApprovalRecord = {
   id: string; entity_type: string; entity_id: string; decision: Approval; decided_by: string; note: string | null; decided_at: string;
 };
+export type LessonKind = "article" | "video" | "document" | "link";
+export type Course = {
+  id: string; stage_code: string | null; title_ar: string; title_en: string | null; summary_ar: string | null; summary_en: string | null;
+  sort: number; is_published: boolean; approval: Approval;
+};
+export type Lesson = {
+  id: string; course_id: string; sort: number; kind: LessonKind; title_ar: string; title_en: string | null;
+  body_ar: string | null; body_en: string | null; url: string | null; minutes: number | null; approval: Approval;
+};
+export type Progress = { employee_id: string; lesson_id: string; completed_at: string };
+export type Attendance = "invited" | "attended" | "absent" | "excused";
+export type TrainingSession = {
+  id: string; title_ar: string; title_en: string | null; course_id: string | null; branch_id: string | null; location: string | null;
+  starts_at: string; ends_at: string; capacity: number | null; created_by: string;
+};
+export type Attendee = { session_id: string; employee_id: string; status: Attendance; marked_at: string | null };
+export type Notification = {
+  id: string; employee_id: string; kind: string; title_ar: string; title_en: string | null; link: string | null; created_at: string; read_at: string | null;
+};
+export type Certificate = {
+  id: string; code: string; enrollment_id: string; issued_by: string; issued_at: string; revoked_at: string | null; revoke_reason: string | null;
+};

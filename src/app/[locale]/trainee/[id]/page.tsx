@@ -5,7 +5,10 @@ import { Radar } from "@/components/viz";
 import { pick } from "@/lib/i18n";
 import { domainScores } from "@/lib/readiness";
 import { loadEnrollments, requireUser } from "@/lib/session";
-import type { Assessment, Employee, FieldResult, Item } from "@/lib/types";
+import type { Assessment, Certificate, Employee, FieldResult, Item } from "@/lib/types";
+import { ActionForm } from "@/components/forms";
+import { Icon } from "@/components/icons";
+import { issueCertificate, revokeCertificate } from "@/lib/actions";
 
 export default async function Page({ params }: { params: Promise<{ locale: string; id: string }> }) {
   const p = await params;
@@ -13,7 +16,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const { list, settings } = await loadEnrollments(db);
   const e = list.find((x) => x.id === p.id);
   if (!e) notFound();
-  const [assessments, results, employees, ...itemSets] = await Promise.all([
+  const [[cert], assessments, results, employees, ...itemSets] = await Promise.all([
+    db.select<Certificate>("certificates", { enrollment_id: e.id }),
     db.select<Assessment>("field_assessments", { enrollment_id: e.id }), db.select<FieldResult>("field_results"),
     db.select<Employee>("employees"), ...e.checklists.map((c) => db.select<Item>("checklist_items", { checklist_id: c.id })),
   ]);
@@ -59,6 +63,35 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
           ) : <p className="text-slate-600">{t.noHistory}</p>}
         </div>
       </section>
+      {me.role === "admin" && (
+        <section className="card space-y-4">
+          <h2 className="flex items-center gap-2 text-xl font-bold"><Icon name="award" className="text-camel" />{t.certificate}</h2>
+          {cert ? (
+            <div className="space-y-4">
+              <div className="flex flex-wrap items-center gap-3">
+                <span className={`badge ${cert.revoked_at ? "bg-red-100 text-red-800" : "bg-green-100 text-royal"}`}>{cert.revoked_at ? t.revoked : t.issued}</span>
+                <span className="text-sm text-slate-600">{t.certificateCode}: <bdi className="font-mono font-bold">{cert.code}</bdi></span>
+                <Link href={`/${locale}/certificate/${cert.id}`} className="btn-soft ms-auto">{t.viewCertificate}</Link>
+              </div>
+              {me.can_approve && !cert.revoked_at && (
+                <details><summary className="cursor-pointer text-sm font-semibold text-red-800">{t.revoke}</summary>
+                  <div className="pt-3"><ActionForm action={revokeCertificate} locale={locale} submit={t.revoke}>
+                    <input type="hidden" name="certificate" value={cert.id} />
+                    <label className="block space-y-1"><span>{t.revokeReason}</span><input name="reason" className="field" required maxLength={300} /></label>
+                  </ActionForm></div>
+                </details>
+              )}
+            </div>
+          ) : settings.criteria_status !== "approved" ? <p className="text-slate-600">{t.certNeedsCriteria}</p>
+            : e.readiness !== "fully" ? <p className="text-slate-600">{t.certNeedsReady}</p>
+            : !me.can_approve ? <p className="text-slate-600">{t.certNeedsApprover}</p>
+            : (
+              <ActionForm action={issueCertificate} locale={locale} submit={t.issueCertificate} okText={t.issued}>
+                <input type="hidden" name="enrollment" value={e.id} />
+              </ActionForm>
+            )}
+        </section>
+      )}
     </Shell>
   );
 }
