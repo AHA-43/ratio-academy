@@ -1,5 +1,5 @@
 import { Icon } from "@/components/icons";
-import { DraftNotice, Shell } from "@/components/ui";
+import { DraftNotice, Shell, PageHeader } from "@/components/ui";
 import { Ring } from "@/components/viz";
 import { pick } from "@/lib/i18n";
 import { loadReports } from "@/lib/reports";
@@ -38,10 +38,9 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   );
   return (
     <Shell locale={locale} me={me}>
-      <header className="flex flex-wrap items-end gap-4">
-        <div className="space-y-1"><p className="text-sm font-semibold text-corn">{t.reports}</p><h1 className="text-3xl font-bold">{t.reports}</h1><p className="text-slate-600">{t.reportsLead}</p></div>
-        <a href={`/${locale}/reports/export`} className="btn ms-auto gap-2" download><Icon name="download" />{t.exportCsv}</a>
-      </header>
+      <PageHeader icon="chart" tone="royal" title={t.reports} lead={t.reportsLead}>
+        <a href={`/${locale}/reports/export`} className="btn gap-2" download><Icon name="download" />{t.exportCsv}</a>
+      </PageHeader>
       <DraftNotice settings={r.settings} t={t} />
       <section className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-5">
         {tiles.map(([label, v, pass]) => (

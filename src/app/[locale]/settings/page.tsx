@@ -1,5 +1,5 @@
 import { ActionForm } from "@/components/forms";
-import { ApprovalBadge, DraftNotice, Shell } from "@/components/ui";
+import { ApprovalBadge, DraftNotice, Shell, PageHeader } from "@/components/ui";
 import { addBranch, saveSettings, setRegionScope } from "@/lib/actions";
 import { pick } from "@/lib/i18n";
 import { requireUser } from "@/lib/session";
@@ -13,7 +13,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     ["field_pass", t.fieldPass, s.field_pass, 0, 100, 0.01], ["critical_pass", t.criticalPass, s.critical_pass, 0, 100, 0.01]] as const;
   return (
     <Shell locale={locale} me={me}>
-      <h1 className="text-2xl font-bold">{t.settings}</h1>
+      <PageHeader icon="sliders" title={t.settings} />
       <DraftNotice settings={s} t={t} />
       <section className="card">
         <ActionForm action={saveSettings} locale={locale} submit={t.save} okText={t.saved}>

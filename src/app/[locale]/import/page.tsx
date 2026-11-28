@@ -1,5 +1,5 @@
 import { ActionForm } from "@/components/forms";
-import { Shell } from "@/components/ui";
+import { Shell, PageHeader } from "@/components/ui";
 import { importBranchesCsv, importCsv } from "@/lib/actions";
 import { requireUser } from "@/lib/session";
 
@@ -7,7 +7,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const { me, locale, t } = await requireUser((await params).locale, ["admin"]);
   return (
     <Shell locale={locale} me={me}>
-      <h1 className="text-2xl font-bold">{t.import}</h1>
+      <PageHeader icon="upload" tone="camel" title={t.import} lead={t.csvAtomic} />
       <section className="card space-y-4">
         <p>{t.csvHelp}</p>
         <p>{t.csvAtomic}</p>

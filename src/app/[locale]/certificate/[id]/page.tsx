@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/icons";
 import { PrintButton } from "@/components/print-button";
+import { Confetti } from "@/components/quiz";
 import { pick } from "@/lib/i18n";
 import { loadEnrollments, requireUser } from "@/lib/session";
 import type { Certificate } from "@/lib/types";
@@ -22,6 +23,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
 
   return (
     <main className="min-h-dvh bg-milk px-4 py-6 print:bg-white print:p-0">
+      {!c.revoked_at && <span className="print:hidden"><Confetti storageKey={`cert-${c.id}`} /></span>}
       <div className="mx-auto mb-5 flex max-w-4xl flex-wrap items-center gap-3 print:hidden">
         <Link href={`/${locale}`} className="btn-soft gap-2"><Icon name="arrow" flip className="size-4 rotate-180" />{t.back}</Link>
         <div className="ms-auto"><PrintButton label={t.printCert} /></div>

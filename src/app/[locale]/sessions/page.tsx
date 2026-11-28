@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ActionForm } from "@/components/forms";
 import { Icon } from "@/components/icons";
-import { Shell } from "@/components/ui";
+import { Shell, PageHeader, Empty } from "@/components/ui";
 import { createSession } from "@/lib/actions";
 import { pick } from "@/lib/i18n";
 import { dayKey, SessionCard, TZ } from "@/components/session-card";
@@ -25,9 +25,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
 
   return (
     <Shell locale={locale} me={me}>
-      <header className="flex flex-wrap items-end gap-4">
-        <div className="space-y-1"><p className="text-sm font-semibold text-corn">{t.sessions}</p><h1 className="text-3xl font-bold">{t.sessions}</h1><p className="text-slate-600">{t.sessionsLead}</p></div>
-      </header>
+      <PageHeader icon="calendar" tone="camel" title={t.sessions} lead={t.sessionsLead} />
 
       {me.role !== "trainee" && (
         <details className="card group">
@@ -62,7 +60,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
             <ul className="space-y-3">{list.map((s) => <li key={s.id}>{card(s)}</li>)}</ul>
           </div>
         )) : (
-          <div className="card flex flex-col items-center gap-3 py-12 text-center"><span className="grid size-16 place-items-center rounded-3xl bg-milk"><Icon name="calendar" className="size-8" /></span><p className="text-slate-600">{t.noSessions}</p></div>
+          <Empty icon="calendar" text={t.noSessions} />
         )}
       </section>
       {past.length > 0 && (

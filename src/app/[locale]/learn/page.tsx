@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Icon } from "@/components/icons";
-import { Shell } from "@/components/ui";
+import { Shell, PageHeader, Empty } from "@/components/ui";
 import { Ring } from "@/components/viz";
 import { pick } from "@/lib/i18n";
 import { coverOf, loadLearning } from "@/lib/learning";
@@ -11,11 +11,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const { list, resume } = await loadLearning(db, me.id, me.role);
   return (
     <Shell locale={locale} me={me}>
-      <header className="space-y-1">
-        <p className="text-sm font-semibold text-corn">{t.learn}</p>
-        <h1 className="text-3xl font-bold">{t.library}</h1>
-        <p className="max-w-2xl text-slate-600">{t.libraryLead}</p>
-      </header>
+      <PageHeader icon="book" tone="corn" title={t.library} lead={t.libraryLead} />
 
       {resume?.next && (
         <Link href={`/${locale}/learn/${resume.id}?l=${resume.next.id}`}
@@ -62,10 +58,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
           ))}
         </ul>
       ) : (
-        <div className="card flex flex-col items-center gap-3 py-14 text-center">
-          <span className="grid size-16 place-items-center rounded-3xl bg-milk text-navy"><Icon name="book" className="size-8" /></span>
-          <p className="text-slate-600">{t.noCourses}</p>
-        </div>
+        <Empty icon="book" text={t.noCourses} />
       )}
     </Shell>
   );

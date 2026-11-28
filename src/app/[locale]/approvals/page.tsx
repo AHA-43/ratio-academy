@@ -1,5 +1,5 @@
 import { DecisionForm } from "@/components/decision";
-import { ApprovalBadge, Shell } from "@/components/ui";
+import { ApprovalBadge, Shell, PageHeader } from "@/components/ui";
 import { pick } from "@/lib/i18n";
 import { requireUser } from "@/lib/session";
 import type { Approval, ApprovalRecord, Content, Course, Domain, Employee, Item, Lesson, Question, Settings } from "@/lib/types";
@@ -27,8 +27,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const when = (iso: string) => new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Riyadh" }).format(new Date(iso));
   return (
     <Shell locale={locale} me={me}>
-      <h1 className="text-2xl font-bold">{t.approvals}</h1>
-      <p className="text-slate-600">{t.approverOnly}</p>
+      <PageHeader icon="badge" tone="royal" title={t.approvals} lead={t.approverOnly} />
       <section className="space-y-3">
         <h2 className="text-xl font-bold">{t.pendingApproval} <bdi className="text-slate-500">({open.length})</bdi></h2>
         {open.length ? open.map((r) => (

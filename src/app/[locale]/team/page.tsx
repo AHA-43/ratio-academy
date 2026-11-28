@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { DraftNotice, ReadinessBadge, Shell } from "@/components/ui";
+import { DraftNotice, ReadinessBadge, Shell, PageHeader } from "@/components/ui";
 import { Ring, Segments } from "@/components/viz";
 import { pick } from "@/lib/i18n";
 import { Icon } from "@/components/icons";
@@ -30,7 +30,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   );
   return (
     <Shell locale={locale} me={me}>
-      <h1 className="text-2xl font-bold">{t.team}</h1>
+      <PageHeader icon="users" title={t.team} lead={t.cohort} />
       <DraftNotice settings={settings} t={t} />
       <section className="card space-y-4" aria-label={t.cohort}>
         <div className="flex flex-wrap items-center gap-6">

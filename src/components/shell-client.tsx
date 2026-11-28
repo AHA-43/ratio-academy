@@ -154,7 +154,7 @@ export function Bell({ unread, label, children }: { unread: number; label: strin
       <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-label={`${label}${unread ? ` (${unread})` : ""}`}
         className="relative grid size-11 place-items-center rounded-full text-current transition hover:bg-black/5">
         <Icon name="bell" />
-        {unread > 0 && <span className="absolute end-1.5 top-1.5 grid min-w-5 place-items-center rounded-full bg-camel px-1 text-[11px] font-bold leading-5 text-white ring-2 ring-white"><bdi>{unread > 9 ? "9+" : unread}</bdi></span>}
+        {unread > 0 && <span className="pop absolute end-0.5 top-0.5 grid min-w-[18px] place-items-center rounded-full bg-camel px-1 text-[10px] font-bold leading-5 text-white ring-2 ring-white"><bdi>{unread > 9 ? "9+" : unread}</bdi></span>}
       </button>
       {open && <div className="sheet absolute end-0 top-13 z-50 w-[min(92vw,24rem)] overflow-hidden rounded-3xl border border-line bg-white text-navy shadow-2xl">{children}</div>}
     </div>

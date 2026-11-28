@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Icon } from "@/components/icons";
-import { Shell } from "@/components/ui";
+import { Shell, PageHeader } from "@/components/ui";
 import { setEmployeeActive, setEmployeeRole } from "@/lib/actions";
 import { pick } from "@/lib/i18n";
 import { requireUser } from "@/lib/session";
@@ -25,7 +25,7 @@ export default async function Page({ params, searchParams }: {
   const hidden = (n: string, v: string) => <input type="hidden" name={n} value={v} />;
   return (
     <Shell locale={locale} me={me}>
-      <header className="space-y-1"><p className="text-sm font-semibold text-corn">{t.people}</p><h1 className="text-3xl font-bold">{t.people}</h1><p className="text-slate-600">{t.peopleLead}</p></header>
+      <PageHeader icon="person" tone="corn" title={t.people} lead={t.peopleLead} />
       <form className="card flex flex-wrap items-end gap-3" role="search">
         <label className="min-w-48 flex-1 space-y-1"><span className="text-sm">{t.search}</span><input name="q" type="search" defaultValue={sp.q} className="field" /></label>
         <label className="space-y-1"><span className="text-sm">{t.branch}</span>

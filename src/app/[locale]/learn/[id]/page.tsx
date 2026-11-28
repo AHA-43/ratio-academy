@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Icon, type IconName } from "@/components/icons";
 import { ApprovalBadge, Shell } from "@/components/ui";
 import { completeLesson } from "@/lib/actions";
+import { Confetti } from "@/components/quiz";
 import { pick } from "@/lib/i18n";
 import { coverOf, loadLearning } from "@/lib/learning";
 import { requireUser } from "@/lib/session";
@@ -34,6 +35,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
 
   return (
     <Shell locale={locale} me={me}>
+      {c.pct === 100 && <Confetti storageKey={`course-${c.id}`} />}
       <Link href={`/${locale}/learn`} className="inline-flex items-center gap-1 text-sm text-slate-600 hover:text-navy"><Icon name="arrow" flip className="size-4 rotate-180" />{t.library}</Link>
       <header className="relative overflow-hidden rounded-3xl p-6 text-white sm:p-8" style={{ background: coverOf(c.id) }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -98,7 +100,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
             )}
             <div className="flex flex-wrap items-center gap-3 border-t border-line pt-5">
               {isDone ? (
-                <span className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-green-100 px-4 font-semibold text-royal"><Icon name="check" />{t.completed}</span>
+                <span className="pop inline-flex min-h-12 items-center gap-2 rounded-xl bg-green-100 px-4 font-semibold text-royal"><Icon name="check" />{t.completed}</span>
               ) : !pending && (
                 <form action={completeLesson}>
                   <input type="hidden" name="locale" value={locale} /><input type="hidden" name="lesson" value={lesson.id} />
@@ -107,7 +109,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
               )}
               {after ? (
                 <Link href={`/${locale}/learn/${c.id}?l=${after.id}`} className="btn-soft ms-auto gap-2">{t.nextLesson}<Icon name="arrow" flip className="size-4" /></Link>
-              ) : c.pct === 100 && <span className="ms-auto inline-flex items-center gap-2 font-semibold text-royal"><Icon name="award" />{t.courseDone}</span>}
+              ) : c.pct === 100 && <span className="pop ms-auto inline-flex items-center gap-2 rounded-xl bg-green-100 px-4 py-2 font-semibold text-royal"><Icon name="trophy" />{t.courseDone}</span>}
             </div>
           </article>
         ) : <p className="card text-slate-600">{t.noContent}</p>}

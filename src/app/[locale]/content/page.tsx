@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ActionForm } from "@/components/forms";
-import { ApprovalBadge, Shell } from "@/components/ui";
+import { ApprovalBadge, Shell, PageHeader } from "@/components/ui";
 import { createContent, createCourse, saveDomain } from "@/lib/actions";
 import { pick, type Dict, type Locale } from "@/lib/i18n";
 import { requireUser } from "@/lib/session";
@@ -52,8 +52,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const tally = <T,>(rows: T[], key: (r: T) => string) => rows.reduce<Record<string, number>>((m, r) => ((m[key(r)] = (m[key(r)] ?? 0) + 1), m), {});
   return (
     <Shell locale={locale} me={me}>
-      <h1 className="text-2xl font-bold">{t.content}</h1>
-      <p className="text-slate-600">{t.draftOnly}</p>
+      <PageHeader icon="layers" tone="violet" title={t.content} lead={t.draftOnly} />
       <section className="space-y-3">
         <h2 className="text-xl font-bold">{t.coursesTitle}</h2>
         <details className="card">

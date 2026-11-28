@@ -4,6 +4,7 @@ export const isLocale = (v: string): v is Locale => v === "ar" || v === "en";
 export const dirOf = (l: Locale) => (l === "ar" ? "rtl" : "ltr");
 
 const ar = {
+  achievements: "إنجازاتك", achFirstLesson: "أول درس", achFiveLessons: "خمسة دروس", achCourse: "دورة مكتملة", achSession: "حضرت جلسة", achReady: "جاهز بالكامل", achCertificate: "حصلت على شهادة", answered: "أجبت",
   uploadFile: "أو ارفع ملفًا (PDF، فيديو، صورة حتى 50 ميغابايت)", uploading: "جارٍ الرفع…", uploaded: "رُفع", fileTooBig: "الملف أكبر من 50 ميغابايت.", uploadFailed: "تعذّر رفع الملف. تحقق من صلاحيتك ونوع الملف.", uploadDemo: "رفع الملفات متاح عند الربط بـ Supabase، وليس في الوضع التجريبي.", openFile: "افتح الملف", attachedFile: "ملف مرفق",
   role: "الدور", people: "الموظفون", peopleLead: "كل موظفي الأكاديمية: البحث والأدوار والتفعيل والتسجيل في المراحل.", allBranches: "كل الفروع", allRoles: "كل الأدوار",
   active: "نشط", inactive: "معطّل", activate: "تفعيل", deactivate: "تعطيل", makeSupervisor: "اجعله مشرفًا", makeTrainee: "اجعله متدربًا",
@@ -91,6 +92,7 @@ const ar = {
 };
 export type Dict = typeof ar;
 const en: Dict = {
+  achievements: "Your achievements", achFirstLesson: "First lesson", achFiveLessons: "Five lessons", achCourse: "Course completed", achSession: "Attended a session", achReady: "Fully ready", achCertificate: "Certified", answered: "Answered",
   uploadFile: "Or upload a file (PDF, video, image up to 50 MB)", uploading: "Uploading…", uploaded: "Uploaded", fileTooBig: "The file is larger than 50 MB.", uploadFailed: "The upload failed. Check your access and the file type.", uploadDemo: "File upload works when connected to Supabase, not in demo mode.", openFile: "Open file", attachedFile: "Attached file",
   role: "Role", people: "People", peopleLead: "Everyone in the academy: search, roles, activation and stage enrolment.", allBranches: "All branches", allRoles: "All roles",
   active: "Active", inactive: "Inactive", activate: "Activate", deactivate: "Deactivate", makeSupervisor: "Make supervisor", makeTrainee: "Make trainee",

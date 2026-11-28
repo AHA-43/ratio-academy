@@ -10,6 +10,8 @@ import { coverOf, loadLearning } from "@/lib/learning";
 import { loadEnrollments, requireUser } from "@/lib/session";
 import type { Assessment, Attendee, Branch, Certificate, Course, Employee, Goal, Region, TrainingSession } from "@/lib/types";
 import { Goals } from "@/components/goals";
+import { Confetti } from "@/components/quiz";
+import { Achievements } from "@/components/achievements";
 
 function greeting(t: Dict) {
   const h = Number(new Intl.DateTimeFormat("en", { timeZone: "Asia/Riyadh", hour: "numeric", hourCycle: "h23" }).format(new Date()));
@@ -168,8 +170,12 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
           <Icon name="arrow" flip />
         </Link>
       ))}
+      {list.filter((e) => e.readiness === "fully").slice(0, 1).map((e) => <Confetti key={e.id} storageKey={`ready-${e.id}`} />)}
       {list.length ? list.map((e) => <EnrollmentCard key={e.id} e={e} settings={settings} locale={locale} mode="self" />)
         : <p className="card">{t.noEnrollment}</p>}
+      <Achievements locale={locale} lessons={learning.doneCount} coursesDone={learning.list.filter((c) => c.lessons.length > 0 && c.pct === 100).length}
+        attended={ses.attendees.filter((a) => a.employee_id === me.id && a.status === "attended").length}
+        ready={list.some((e) => e.readiness === "fully")} certified={certs.some((c) => !c.revoked_at)} />
       {goals.length > 0 && <Goals goals={goals} locale={locale} employeeId={me.id} canManage={false} isOwner />}
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="space-y-3">
