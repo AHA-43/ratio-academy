@@ -16,7 +16,7 @@ export function Achievements({ locale, lessons, coursesDone, attended, ready, ce
   ];
   const earned = list.filter((x) => x[2]).length;
   return (
-    <section className="card space-y-4">
+    <section className="card reveal space-y-4">
       <div className="flex items-center gap-3">
         <h2 className="flex items-center gap-2 text-xl font-bold"><Icon name="trophy" className="text-camel" />{t.achievements}</h2>
         <bdi className="tabular ms-auto rounded-full bg-milk px-3 py-1 text-sm font-bold">{earned} / {list.length}</bdi>

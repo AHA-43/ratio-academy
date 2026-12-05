@@ -36,12 +36,12 @@ export function PageHeader({ icon, title, lead, eyebrow, tone = "navy", children
 }) {
   return (
     <header className="flex flex-wrap items-center gap-4">
-      <span className={`grid size-14 shrink-0 place-items-center rounded-2xl bg-linear-to-br ${TONES[tone]} text-white shadow-lg shadow-navy/15`}>
+      <span className={`pop grid size-14 shrink-0 place-items-center rounded-2xl bg-linear-to-br ${TONES[tone]} text-white shadow-lg shadow-navy/15`}>
         <Icon name={icon} className="size-7" />
       </span>
       <div className="min-w-0 flex-1 space-y-0.5">
         {eyebrow && <p className="text-sm font-semibold text-corn">{eyebrow}</p>}
-        <h1 className="text-2xl font-bold sm:text-3xl">{title}</h1>
+        <h1 className="focus-in text-2xl font-bold sm:text-3xl">{title}</h1>
         {lead && <p className="max-w-2xl text-slate-600">{lead}</p>}
       </div>
       {children && <div className="flex flex-wrap items-center gap-2">{children}</div>}
@@ -102,10 +102,10 @@ export function EnrollmentCard({ e, settings, locale, mode }: {
           </div>
         </div>
       </div>
-      {next && <p className="card rise flex items-center gap-3 font-semibold" style={{ ["--i" as string]: 1 }}><span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-linear-to-br from-corn to-[#4b5be0] text-white" aria-hidden><Icon name="spark" /></span><span><span className="block text-xs font-medium text-slate-600">{t.nextStep}</span>{next}</span></p>}
+      {next && <p className="card glow-border rise flex items-center gap-3 font-semibold" style={{ ["--i" as string]: 1 }}><span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-linear-to-br from-corn to-[#4b5be0] text-white" aria-hidden><Icon name="spark" /></span><span><span className="block text-xs font-medium text-slate-600">{t.nextStep}</span>{next}</span></p>}
       <dl className="grid gap-3 sm:grid-cols-3">
         {rows.map(([label, score, pass, icon], i) => (
-          <div key={label} className="card rise flex items-center gap-4" style={{ ["--i" as string]: i + 2 }}>
+          <div key={label} className="card spotlight rise flex items-center gap-4" style={{ ["--i" as string]: i + 2 }}>
             <Ring value={score} pass={pass} size={84} stroke={8}>
               <dd className={`text-lg font-bold ${score === null ? "text-slate-400" : score >= pass ? "text-royal" : "text-danger"}`}>{score === null ? "—" : <bdi>{Math.round(score)}%</bdi>}</dd>
             </Ring>

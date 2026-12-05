@@ -51,8 +51,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         ))}
       </section>
       <section className="card space-y-3"><h2 className="text-xl font-bold">{t.byRegion}</h2>{table(r.byRegion, t.region)}</section>
-      <section className="card space-y-3"><h2 className="text-xl font-bold">{t.byBranch}</h2>{table(r.byBranch, t.branch)}</section>
-      <section className="card space-y-3">
+      <section className="card reveal space-y-3"><h2 className="text-xl font-bold">{t.byBranch}</h2>{table(r.byBranch, t.branch)}</section>
+      <section className="card reveal space-y-3">
         <h2 className="text-xl font-bold">{t.missedItems}</h2>
         {r.missed.length ? (
           <ol className="space-y-2">

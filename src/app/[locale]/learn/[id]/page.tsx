@@ -4,6 +4,7 @@ import { Icon, type IconName } from "@/components/icons";
 import { ApprovalBadge, Shell } from "@/components/ui";
 import { completeLesson } from "@/lib/actions";
 import { Confetti } from "@/components/quiz";
+import { ScrollProgress } from "@/components/motion";
 import { pick } from "@/lib/i18n";
 import { coverOf, loadLearning } from "@/lib/learning";
 import { requireUser } from "@/lib/session";
@@ -36,6 +37,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   return (
     <Shell locale={locale} me={me}>
       {c.pct === 100 && <Confetti storageKey={`course-${c.id}`} />}
+      <ScrollProgress />
       <Link href={`/${locale}/learn`} className="inline-flex items-center gap-1 text-sm text-slate-600 hover:text-navy"><Icon name="arrow" flip className="size-4 rotate-180" />{t.library}</Link>
       <header className="relative overflow-hidden rounded-3xl p-6 text-white sm:p-8" style={{ background: coverOf(c.id) }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}

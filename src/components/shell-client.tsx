@@ -36,6 +36,21 @@ export function BottomNav({ items, primary, root, moreLabel }: { items: Item[]; 
   useEffect(() => setOpen(false), [path]);
   const main = items.slice(0, primary), rest = items.slice(primary);
   const restActive = rest.some((i) => isActive(path, root + i.href, root));
+  // One pill slides to the active tab instead of each tab painting its own.
+  const bar = useRef<HTMLUListElement>(null);
+  const [pill, setPill] = useState({ x: 0, w: 0 });
+  const activeIndex = open || restActive ? main.length : main.findIndex((i) => isActive(path, root + i.href, root));
+  useEffect(() => {
+    const place = () => {
+      const ul = bar.current, li = ul?.querySelector<HTMLElement>(`li[data-i="${activeIndex}"] span`);
+      if (!ul || !li || activeIndex < 0) return setPill({ x: 0, w: 0 });
+      const a = ul.getBoundingClientRect(), b = li.getBoundingClientRect();
+      setPill({ x: b.left - a.left, w: b.width });
+    };
+    place();
+    window.addEventListener("resize", place);
+    return () => window.removeEventListener("resize", place);
+  }, [activeIndex]);
   const cell = "flex min-h-14 flex-1 flex-col items-center justify-center gap-1 text-[11px] font-medium text-slate-500 aria-[current=page]:text-navy";
   return (
     <>
@@ -55,21 +70,23 @@ export function BottomNav({ items, primary, root, moreLabel }: { items: Item[]; 
         </div>
       )}
       <nav aria-label="primary" className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/92 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden">
-        <ul className="mx-auto flex max-w-lg">
-          {main.map((i) => {
+        <ul ref={bar} className="relative mx-auto flex max-w-lg">
+          <span aria-hidden className="absolute top-2 h-8 rounded-full bg-navy shadow-md shadow-navy/25 transition-[transform,width,opacity] duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)]"
+            style={{ width: pill.w, transform: `translateX(${pill.x}px)`, opacity: pill.w ? 1 : 0, left: 0 }} />
+          {main.map((i, n) => {
             const on = isActive(path, root + i.href, root);
             return (
-              <li key={i.href} className="flex flex-1">
+              <li key={i.href} data-i={n} className="flex flex-1">
                 <Link href={root + i.href} aria-current={on ? "page" : undefined} className={cell}>
-                  <span className={`grid h-8 w-14 place-items-center rounded-full transition ${on ? "bg-navy text-white" : ""}`}><Icon name={i.icon} /></span>{i.label}
+                  <span className={`relative grid h-8 w-14 place-items-center rounded-full transition-colors duration-300 ${on ? "text-white" : ""}`}><Icon name={i.icon} className={on ? "pop" : ""} /></span>{i.label}
                 </Link>
               </li>
             );
           })}
           {rest.length > 0 && (
-            <li className="flex flex-1">
+            <li data-i={main.length} className="flex flex-1">
               <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-current={restActive ? "page" : undefined} className={cell}>
-                <span className={`grid h-8 w-14 place-items-center rounded-full transition ${restActive || open ? "bg-navy text-white" : ""}`}><Icon name="grid" /></span>{moreLabel}
+                <span className={`relative grid h-8 w-14 place-items-center rounded-full transition-colors duration-300 ${restActive || open ? "text-white" : ""}`}><Icon name="grid" /></span>{moreLabel}
               </button>
             </li>
           )}
@@ -153,8 +170,8 @@ export function Bell({ unread, label, children }: { unread: number; label: strin
     <div ref={box} className="relative">
       <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-label={`${label}${unread ? ` (${unread})` : ""}`}
         className="relative grid size-11 place-items-center rounded-full text-current transition hover:bg-black/5">
-        <Icon name="bell" />
-        {unread > 0 && <span className="pop absolute end-0.5 top-0.5 grid min-w-[18px] place-items-center rounded-full bg-camel px-1 text-[10px] font-bold leading-5 text-white ring-2 ring-white"><bdi>{unread > 9 ? "9+" : unread}</bdi></span>}
+        <Icon name="bell" className={unread > 0 ? "bell-ring" : ""} />
+        {unread > 0 && <span className="pop badge-pulse absolute end-0.5 top-0.5 grid min-w-[18px] place-items-center rounded-full bg-camel px-1 text-[10px] font-bold leading-5 text-white ring-2 ring-white"><bdi>{unread > 9 ? "9+" : unread}</bdi></span>}
       </button>
       {open && <div className="sheet absolute end-0 top-13 z-50 w-[min(92vw,24rem)] overflow-hidden rounded-3xl border border-line bg-white text-navy shadow-2xl">{children}</div>}
     </div>

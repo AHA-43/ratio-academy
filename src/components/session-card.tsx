@@ -17,7 +17,7 @@ export function SessionCard({ s, locale, attendees, mine, courses, branches }: {
   const d = new Date(s.starts_at);
   const n = attendees.filter((a) => a.session_id === s.id).length;
   return (
-    <Link href={`/${locale}/sessions/${s.id}`} className="card group flex items-stretch gap-4 transition hover:-translate-y-0.5 hover:shadow-lg">
+    <Link href={`/${locale}/sessions/${s.id}`} className="card spotlight group flex items-stretch gap-4 hover:-translate-y-0.5 hover:shadow-lg">
       <div className="grid w-16 shrink-0 place-items-center rounded-2xl bg-navy py-2 text-center text-white">
         <div><p className="text-xs uppercase text-white/70">{new Intl.DateTimeFormat(locale, { timeZone: TZ, month: "short" }).format(d)}</p>
           <p className="text-2xl font-bold leading-none"><bdi>{new Intl.DateTimeFormat("en", { timeZone: TZ, day: "numeric" }).format(d)}</bdi></p></div>

@@ -28,7 +28,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         <Link href={`/${locale}`} className="btn-soft gap-2"><Icon name="arrow" flip className="size-4 rotate-180" />{t.back}</Link>
         <div className="ms-auto"><PrintButton label={t.printCert} /></div>
       </div>
-      <article className="relative mx-auto max-w-4xl overflow-hidden rounded-[2rem] bg-white shadow-2xl sm:aspect-[1.414] print:aspect-[1.414] print:rounded-none print:shadow-none">
+      <article className="tilt relative mx-auto max-w-4xl overflow-hidden rounded-[2rem] bg-white shadow-2xl sm:aspect-[1.414] print:aspect-[1.414] print:rounded-none print:shadow-none">
         <div className="absolute inset-3 rounded-[1.6rem] border-2 border-navy sm:inset-5" />
         <div className="absolute inset-5 rounded-[1.3rem] border border-navy/30 sm:inset-8" />
         <div className="absolute inset-0 opacity-[0.035]" style={{ background: "url(/brand/mark.png) 0 0 / 56px repeat" }} />

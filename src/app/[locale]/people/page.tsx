@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Icon } from "@/components/icons";
 import { Shell, PageHeader } from "@/components/ui";
 import { setEmployeeActive, setEmployeeRole } from "@/lib/actions";
+import { HoldButton } from "@/components/motion";
 import { pick } from "@/lib/i18n";
 import { requireUser } from "@/lib/session";
 import type { Branch, Employee } from "@/lib/types";
@@ -52,7 +53,8 @@ export default async function Page({ params, searchParams }: {
                   <form action={setEmployeeRole}>{hidden("locale", locale)}{hidden("employee", e.id)}{hidden("role", e.role === "trainee" ? "supervisor" : "trainee")}
                     <button className="btn-soft min-h-10! px-3! text-sm">{e.role === "trainee" ? t.makeSupervisor : t.makeTrainee}</button></form>
                   <form action={setEmployeeActive}>{hidden("locale", locale)}{hidden("employee", e.id)}{hidden("active", e.is_active ? "0" : "1")}
-                    <button className={`min-h-10 cursor-pointer rounded-xl px-3 text-sm font-semibold ${e.is_active ? "text-red-800 hover:bg-red-50" : "text-royal hover:bg-green-50"}`}>{e.is_active ? t.deactivate : t.activate}</button></form>
+                    {e.is_active ? <HoldButton hint={t.holdToConfirm} className="min-h-10 rounded-xl px-3 text-sm font-semibold text-red-800 hover:bg-red-50">{t.deactivate}</HoldButton>
+                      : <button className="min-h-10 cursor-pointer rounded-xl px-3 text-sm font-semibold text-royal hover:bg-green-50">{t.activate}</button>}</form>
                 </div>
               )}
             </li>

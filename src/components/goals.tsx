@@ -1,6 +1,7 @@
 import { ActionForm } from "./forms";
 import { Icon } from "./icons";
 import { addGoal, setGoalStatus } from "@/lib/actions";
+import { HoldButton } from "./motion";
 import { dicts, pick, type Locale } from "@/lib/i18n";
 import type { Goal } from "@/lib/types";
 
@@ -22,7 +23,7 @@ export function Goals({ goals, locale, employeeId, canManage, isOwner }: {
     </form>
   );
   return (
-    <section className="card space-y-4">
+    <section className="card reveal space-y-4">
       <div className="flex flex-wrap items-center gap-3">
         <span className="grid size-10 place-items-center rounded-2xl bg-corn text-white"><Icon name="target" /></span>
         <div className="min-w-0 flex-1"><h2 className="text-xl font-bold">{t.goals}</h2><p className="text-sm text-slate-600">{t.goalsLead}</p></div>
@@ -41,7 +42,12 @@ export function Goals({ goals, locale, employeeId, canManage, isOwner }: {
                 {g.due_date && <span className={`badge ${late ? "bg-red-100 text-red-800" : "bg-milk"}`}>{late ? `${t.overdue} · ` : ""}<bdi>{fmt(g.due_date)}</bdi></span>}
                 {g.status !== "open" && <span className="badge bg-milk">{t[`goal_${g.status}`]}</span>}
                 {(isOwner || canManage) && g.status === "done" && status(g, "open", t.reopen, "text-sm font-semibold text-corn hover:underline")}
-                {canManage && g.status === "open" && status(g, "dropped", t.drop, "text-sm text-slate-500 hover:text-red-800")}
+                {canManage && g.status === "open" && (
+                  <form action={setGoalStatus}>
+                    <input type="hidden" name="locale" value={locale} /><input type="hidden" name="goal" value={g.id} /><input type="hidden" name="status" value="dropped" />
+                    <HoldButton hint={t.holdToConfirm} className="rounded-lg px-2 py-1 text-sm text-slate-500 hover:text-red-800">{t.drop}</HoldButton>
+                  </form>
+                )}
               </li>
             );
           })}

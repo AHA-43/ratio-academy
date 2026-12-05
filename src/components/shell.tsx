@@ -7,6 +7,7 @@ import { navFor } from "@/lib/nav";
 import type { Employee, Notification } from "@/lib/types";
 import { Icon } from "./icons";
 import { Bell, BottomNav, CommandPalette, SideNav } from "./shell-client";
+import { Interactions } from "./motion";
 
 /** "5 minutes ago" in the page language. */
 export function ago(iso: string, locale: Locale) {
@@ -127,6 +128,7 @@ export async function Shell({ locale, me, children }: { locale: Locale; me?: Emp
         </footer>
       </div>
       <BottomNav items={nav.items} primary={nav.primary} root={root} moreLabel={t.more} />
+      <Interactions topLabel={t.backToTop} />
     </div>
   );
 }

@@ -30,7 +30,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {list.map((c, i) => (
             <li key={c.id} className="rise" style={{ ["--i" as string]: Math.min(i, 8) }}>
-              <Link href={`/${locale}/learn/${c.id}`} className="card group flex h-full flex-col overflow-hidden p-0! transition hover:-translate-y-1 hover:shadow-xl">
+              <Link href={`/${locale}/learn/${c.id}`} className="card spotlight tilt group flex h-full flex-col overflow-hidden p-0! hover:shadow-xl">
                 <div className="relative h-32 overflow-hidden" style={{ background: coverOf(c.id) }}>
                   <div className="absolute inset-0 opacity-[0.08]" style={{ background: "url(/brand/mark-white.png) 0 0 / 38px repeat" }} />
                   {/* eslint-disable-next-line @next/next/no-img-element */}

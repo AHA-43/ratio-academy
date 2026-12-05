@@ -12,17 +12,18 @@ import type { Assessment, Attendee, Branch, Certificate, Course, Employee, Goal,
 import { Goals } from "@/components/goals";
 import { Confetti } from "@/components/quiz";
 import { Achievements } from "@/components/achievements";
+import { CountUp } from "@/components/motion";
 
 function greeting(t: Dict) {
   const h = Number(new Intl.DateTimeFormat("en", { timeZone: "Asia/Riyadh", hour: "numeric", hourCycle: "h23" }).format(new Date()));
   return h < 12 ? t.goodMorning : t.goodEvening;
 }
 
-function Kpi({ icon, label, value, sub, tone = "bg-navy" }: { icon: IconName; label: string; value: string | number; sub?: string; tone?: string }) {
+function Kpi({ icon, label, value, suffix, sub, tone = "bg-navy" }: { icon: IconName; label: string; value: number; suffix?: string; sub?: string; tone?: string }) {
   return (
-    <div className="card flex items-center gap-4">
+    <div className="card spotlight flex items-center gap-4 hover:-translate-y-0.5 hover:shadow-lg">
       <span className={`grid size-12 shrink-0 place-items-center rounded-2xl text-white ${tone}`}><Icon name={icon} className="size-6" /></span>
-      <div className="min-w-0"><p className="text-sm text-slate-600">{label}</p><p className="tabular text-3xl font-bold leading-tight"><bdi>{value}</bdi></p>
+      <div className="min-w-0"><p className="text-sm text-slate-600">{label}</p><p className="tabular text-3xl font-bold leading-tight"><bdi><CountUp value={value} suffix={suffix} /></bdi></p>
         {sub && <p className="text-xs text-slate-500">{sub}</p>}</div>
     </div>
   );
@@ -60,7 +61,7 @@ async function Overview({ db, me, locale, t }: { db: Db; me: Employee; locale: L
       <header className="flex flex-wrap items-end gap-4">
         <div className="space-y-1">
           <p className="text-sm text-slate-500">{new Intl.DateTimeFormat(locale, { timeZone: "Asia/Riyadh", dateStyle: "full" }).format(new Date())}</p>
-          <h1 className="text-3xl font-bold">{greeting(t)}{locale === "ar" ? "، " : ", "}{pick(locale, me.full_name_ar, me.full_name_en).split(" ")[0]}</h1>
+          <h1 className="text-3xl font-bold">{greeting(t)}{locale === "ar" ? "، " : ", "}<span className="text-shine">{pick(locale, me.full_name_ar, me.full_name_en).split(" ")[0]}</span></h1>
         </div>
         {me.role === "admin" && <Link href={`/${locale}/reports`} className="btn-soft ms-auto gap-2"><Icon name="chart" className="size-[18px]" />{t.reports}</Link>}
       </header>
@@ -68,7 +69,7 @@ async function Overview({ db, me, locale, t }: { db: Db; me: Employee; locale: L
 
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label={t.overview}>
         <Kpi icon="users" label={t.kpiTrainees} value={list.length} />
-        <Kpi icon="check" label={t.kpiReady} value={`${pct}%`} sub={`${fully} / ${list.length}`} tone="bg-royal" />
+        <Kpi icon="check" label={t.kpiReady} value={pct} suffix="%" sub={`${fully} / ${list.length}`} tone="bg-royal" />
         <Kpi icon="award" label={t.kpiCerts} value={certs.filter((c) => !c.revoked_at).length} tone="bg-camel" />
         <Kpi icon="calendar" label={t.kpiSessions} value={ses.upcoming.length} tone="bg-corn" />
       </section>
@@ -120,7 +121,7 @@ async function Overview({ db, me, locale, t }: { db: Db; me: Employee; locale: L
         </section>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="reveal grid gap-6 lg:grid-cols-2">
         <section className="space-y-3">
           <div className="flex items-center"><h2 className="text-xl font-bold">{t.upcoming}</h2><Link href={`/${locale}/sessions`} className="ms-auto text-sm font-semibold text-corn hover:underline">{t.viewAll}</Link></div>
           {ses.upcoming.length ? <ul className="space-y-3">{ses.upcoming.slice(0, 3).map((s) => <li key={s.id}><SessionCard s={s} locale={locale} attendees={ses.attendees} courses={ses.courses} branches={ses.branches} /></li>)}</ul>
@@ -160,7 +161,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     <Shell locale={locale} me={me}>
       <header className="space-y-1">
         <p className="text-sm text-slate-500">{new Intl.DateTimeFormat(locale, { timeZone: "Asia/Riyadh", dateStyle: "full" }).format(new Date())}</p>
-        <h1 className="text-3xl font-bold">{greeting(t)}{locale === "ar" ? "، " : ", "}{pick(locale, me.full_name_ar, me.full_name_en).split(" ")[0]}</h1>
+        <h1 className="text-3xl font-bold">{greeting(t)}{locale === "ar" ? "، " : ", "}<span className="text-shine">{pick(locale, me.full_name_ar, me.full_name_en).split(" ")[0]}</span></h1>
       </header>
       <DraftNotice settings={settings} t={t} />
       {certs.filter((c) => !c.revoked_at).map((c) => (
@@ -177,7 +178,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         attended={ses.attendees.filter((a) => a.employee_id === me.id && a.status === "attended").length}
         ready={list.some((e) => e.readiness === "fully")} certified={certs.some((c) => !c.revoked_at)} />
       {goals.length > 0 && <Goals goals={goals} locale={locale} employeeId={me.id} canManage={false} isOwner />}
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="reveal grid gap-6 lg:grid-cols-2">
         <section className="space-y-3">
           <div className="flex items-center"><h2 className="text-xl font-bold">{t.continueLearning}</h2><Link href={`/${locale}/learn`} className="ms-auto text-sm font-semibold text-corn hover:underline">{t.library}</Link></div>
           {r?.next ? (
