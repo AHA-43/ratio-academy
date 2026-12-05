@@ -17,7 +17,7 @@ npm run demo        # http://localhost:3000
 ## التشغيل مع Supabase
 
 1. أنشئ مشروع Supabase، وانسخ `.env.example` إلى `.env.local` وضع الرابط والمفتاح العام (publishable) فقط.
-2. طبّق ملفات `supabase/migrations` بالترتيب (عبر SQL Editor أو `npx supabase link` ثم `npx supabase db push`).
+2. الأسرع: الصق `supabase/setup.sql` كاملًا في SQL Editor. أو طبّق ملفات `supabase/migrations` بالترتيب (عبر SQL Editor أو `npx supabase link` ثم `npx supabase db push`).
 3. لا تشغّل `supabase/seed.sql` على الإنتاج؛ فهو بيانات وهمية.
 4. في Authentication فعّل الدخول بالبريد مع تأكيد البريد، وأضف `<رابط الموقع>/auth/callback` إلى Redirect URLs.
 5. أنشئ الفرع الأول والمسؤول الأول من SQL Editor، ثم ادخل بالبريد نفسه:
@@ -30,12 +30,16 @@ select '<الرقم الوظيفي>', '<الاسم>', '<البريد بحروف 
 
 6. `npm run build && npm start`.
 
-إدخال الاختبارات وقوائم الفحص الحقيقية يتم من Supabase مباشرة؛ لا توجد شاشة لتحريرها في MVP-1.
+إدخال الاختبارات وقوائم الفحص من شاشة «المحتوى» (للمسؤول). لتحديد من يسجّل الاعتماد النهائي:
+
+```sql
+update employees set can_approve = true where employee_no = '<الرقم الوظيفي>' and role = 'admin';
+```
 
 ## الاختبارات
 
 ```bash
 npm test            # الجاهزية، CSV، الترجمة، وقاعدة البيانات مع RLS على Postgres في الذاكرة (PGlite)
 npm run typecheck
-npm run test:e2e    # يحتاج Chrome وخادم demo جديدًا يعمل
+npm run test:e2e    # (CHROME_PATH لتحديد المتصفح) يحتاج Chrome وخادم demo جديدًا يعمل
 ```

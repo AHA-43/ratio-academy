@@ -6,7 +6,8 @@ import "../globals.css";
 
 const plex = IBM_Plex_Sans_Arabic({ subsets: ["arabic", "latin"], weight: ["400", "500", "600", "700"], variable: "--font-plex" });
 
-export const metadata: Metadata = { title: "Ratio Coffee Academy", robots: { index: false } };
+export const metadata: Metadata = { title: "Ratio Coffee Academy", robots: { index: false }, appleWebApp: { capable: true, title: "Ratio Academy" } };
+export const viewport = { themeColor: "#07014F" };
 
 export default async function Layout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
   const { locale } = await params;
