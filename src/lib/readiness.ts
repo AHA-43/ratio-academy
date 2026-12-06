@@ -35,3 +35,14 @@ export function courseDay(startDate: string, now = new Date()): number {
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Riyadh" }).format(now);
   return Math.max(0, Math.round((Date.parse(today) - Date.parse(startDate)) / 86_400_000) + 1);
 }
+
+/** Share of items met per domain A–H in the given results; null where a domain has no assessed item. */
+export function domainScores(items: { id: string; domain_code: string | null }[], results: { item_id: string; result: string }[]) {
+  const out: Record<string, number | null> = {};
+  for (const code of "ABCDEFGH") {
+    const ids = new Set(items.filter((i) => i.domain_code === code).map((i) => i.id));
+    const rs = results.filter((r) => ids.has(r.item_id));
+    out[code] = rs.length ? Math.trunc((100 * rs.filter((r) => r.result === "meets").length) / rs.length) : null;
+  }
+  return out;
+}

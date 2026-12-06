@@ -64,3 +64,31 @@ export function validateEmployees(text: string, branchCodes: string[]): { rows: 
   });
   return { rows: errors.length ? [] : rows, errors };
 }
+
+export type BranchRow = Record<(typeof BRANCH_COLUMNS)[number], string>;
+const BRANCH_REQUIRED = ["code", "name_ar"] as const;
+const BRANCH_COLUMNS = [...BRANCH_REQUIRED, "name_en", "region_code", "region_name_ar", "region_name_en"] as const;
+
+/** Branch list: one row per branch; a new region needs its Arabic name once in the file. */
+export function validateBranches(text: string, knownRegions: string[]): { rows: BranchRow[]; errors: CsvError[] } {
+  let table: string[][];
+  try { table = parseCsv(text); } catch { return { rows: [], errors: [{ row: 0, message: "unclosed quote" }] }; }
+  const header = (table[0] ?? []).map((h) => h.toLowerCase());
+  const missing = BRANCH_REQUIRED.filter((c) => !header.includes(c));
+  if (missing.length) return { rows: [], errors: [{ row: 1, message: `missing columns: ${missing.join(", ")}` }] };
+  if (table.length < 2) return { rows: [], errors: [{ row: 1, message: "no data rows" }] };
+  const named = new Set(knownRegions), seen = new Set<string>(), errors: CsvError[] = [];
+  const rows = table.slice(1).map((cells, i) => {
+    const r = Object.fromEntries(BRANCH_COLUMNS.map((c) => [c, cells[header.indexOf(c)] ?? ""])) as BranchRow;
+    const bad = (message: string) => errors.push({ row: i + 2, message });
+    if (cells.length !== header.length) bad("column count does not match the header");
+    for (const c of BRANCH_REQUIRED) if (!r[c]) bad(`${c} is required`);
+    if (seen.has(r.code)) bad("duplicate code"); else seen.add(r.code);
+    if (r.region_code) {
+      if (r.region_name_ar) named.add(r.region_code);
+      else if (!named.has(r.region_code)) bad(`region_name_ar is required for new region ${r.region_code}`);
+    } else if (r.region_name_ar || r.region_name_en) bad("region_code is required when a region name is given");
+    return r;
+  });
+  return { rows: errors.length ? [] : rows, errors };
+}
