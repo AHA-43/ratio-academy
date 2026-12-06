@@ -50,7 +50,8 @@ export async function Shell({ locale, me, children }: { locale: Locale; me?: Emp
     .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at)) : [];
   const unread = notes.filter((n) => !n.read_at).length;
   const name = pick(locale, me.full_name_ar, me.full_name_en);
-  const commands = [...nav.items.map((i) => ({ ...i, group: t.goTo })), { href: "/verify", label: t.verifyTitle, icon: "award" as const, group: t.quickActions }];
+  const commands = [...nav.items.map((i) => ({ ...i, group: t.goTo })), { href: "/verify", label: t.verifyTitle, icon: "award" as const, group: t.quickActions },
+    ...(isDemo ? [] : [{ href: "/password", label: t.setPasswordTitle, icon: "lock" as const, group: t.quickActions }])];
 
   const bell = (
     <Bell unread={unread} label={t.notificationsTitle}>
@@ -85,6 +86,7 @@ export async function Shell({ locale, me, children }: { locale: Locale; me?: Emp
           </div>
           <div className="flex flex-wrap items-center gap-1 text-sm text-white/80">
             {lang}
+            {!isDemo && <Link href={`${root}/password`} className="inline-flex min-h-11 items-center gap-2 rounded-xl px-3 hover:bg-white/10"><Icon name="lock" className="size-[18px]" />{t.setPasswordTitle}</Link>}
             {!isDemo && <form action={signOut}><input type="hidden" name="locale" value={locale} />
               <button className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl px-3 hover:bg-white/10"><Icon name="logout" flip className="size-[18px]" />{t.logout}</button></form>}
           </div>

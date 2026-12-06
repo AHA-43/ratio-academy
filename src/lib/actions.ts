@@ -3,7 +3,7 @@ import { revalidatePath } from "next/cache";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { validateBranches, validateEmployees, type CsvError } from "./csv";
-import { DEMO_COOKIE, isConfigured, isDemo, supabase } from "./db";
+import { DEMO_COOKIE, isConfigured, isDemo, publicRpc, supabase } from "./db";
 import { isLocale } from "./i18n";
 import { requireUser } from "./session";
 import type { Branch, Item, Region } from "./types";
@@ -12,19 +12,41 @@ export type State = { ok?: boolean; error?: string; count?: number; errors?: Csv
 const str = (f: FormData, k: string) => { const v = f.get(k); return typeof v === "string" ? v.trim() : ""; };
 const loc = (f: FormData) => (isLocale(str(f, "locale")) ? str(f, "locale") : "ar");
 
+const authError = (error: { status?: number; message: string }) =>
+  error.status === 429 || /rate limit/i.test(error.message) ? "loginRateLimit"
+    : !error.status || error.status >= 500 ? "loginUnavailable" : "failed";
+
+/** Email and password sign-in. Accounts exist only for people an administrator invited. */
 export async function signIn(_: State, f: FormData): Promise<State> {
   if (!isConfigured) return { error: "failed" };
-  const origin = (await headers()).get("origin");
   const sb = await supabase();
-  const { error } = await sb.auth.signInWithOtp({
-    email: str(f, "email").toLowerCase(),
-    options: { emailRedirectTo: `${origin}/auth/callback?locale=${loc(f)}` },
+  const { error } = await sb.auth.signInWithPassword({ email: str(f, "email").toLowerCase(), password: f.get("password")?.toString() ?? "" });
+  if (error) return { error: error.status === 400 || /invalid/i.test(error.message) ? "badCredentials" : authError(error) };
+  await sb.rpc("link_my_account");
+  redirect(`/${loc(f)}`);
+}
+
+/** First sign-in or forgotten password: email a one-time link, but only to invited addresses. Same answer either way. */
+export async function requestPasswordLink(_: State, f: FormData): Promise<State> {
+  if (!isConfigured) return { error: "failed" };
+  const email = str(f, "email").toLowerCase();
+  if (!(await publicRpc<boolean>("is_invited", { p_email: email }))) return { ok: true };
+  const origin = (await headers()).get("origin");
+  const { error } = await (await supabase()).auth.signInWithOtp({
+    email, options: { emailRedirectTo: `${origin}/auth/callback?locale=${loc(f)}&next=password` },
   });
-  if (!error) return { ok: true };
-  // Tell people what actually went wrong: too many tries, or the service is waking up / unreachable.
-  if (error.status === 429 || /rate limit/i.test(error.message)) return { error: "loginRateLimit" };
-  if (!error.status || error.status >= 500) return { error: "loginUnavailable" };
-  return { error: "failed" };
+  return error ? { error: authError(error) } : { ok: true };
+}
+
+export async function setPassword(_: State, f: FormData): Promise<State> {
+  if (!isConfigured) return { error: "failed" };
+  await requireUser(loc(f));
+  const pw = f.get("password")?.toString() ?? "";
+  if (pw.length < 8) return { error: "passwordShort" };
+  if (pw !== f.get("confirm")?.toString()) return { error: "passwordMismatch" };
+  const { error } = await (await supabase()).auth.updateUser({ password: pw });
+  if (error) return { error: /different|same/i.test(error.message) ? "passwordSame" : /weak|pwned/i.test(error.message) ? "passwordWeak" : authError(error) };
+  return { ok: true };
 }
 
 export async function signOut(f: FormData) {

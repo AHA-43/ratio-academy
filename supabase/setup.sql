@@ -1045,6 +1045,17 @@ end $$;
 revoke all on function add_lesson(uuid, public.lesson_kind, text, text, text, text, text, int, text) from public, anon;
 grant execute on function add_lesson(uuid, public.lesson_kind, text, text, text, text, text, int, text) to authenticated;
 
+-- ===== 20261206000009_invites.sql =====
+-- Sign-in is by invitation only: an email may get a set-password link only if
+-- an administrator has added it to an active employee record.
+create function is_invited(p_email text) returns boolean
+language sql stable security definer set search_path = '' as $$
+  select exists (select 1 from public.employees where email = lower(trim(p_email)) and is_active)
+$$;
+revoke all on function public.is_invited(text) from public;
+grant execute on function public.is_invited(text) to anon, authenticated;
+
+
 -- ===== الخطوة الأولى: الفرع والمسؤول الأول (عدّل القيم ثم شغّل هذا الجزء وحده) =====
 -- insert into branches (code, name_ar) values ('<رمز الفرع>', '<اسم الفرع>');
 -- insert into employees (employee_no, full_name_ar, email, role, branch_id, can_approve)
