@@ -20,7 +20,11 @@ export async function signIn(_: State, f: FormData): Promise<State> {
     email: str(f, "email").toLowerCase(),
     options: { emailRedirectTo: `${origin}/auth/callback?locale=${loc(f)}` },
   });
-  return error ? { error: "failed" } : { ok: true };
+  if (!error) return { ok: true };
+  // Tell people what actually went wrong: too many tries, or the service is waking up / unreachable.
+  if (error.status === 429 || /rate limit/i.test(error.message)) return { error: "loginRateLimit" };
+  if (!error.status || error.status >= 500) return { error: "loginUnavailable" };
+  return { error: "failed" };
 }
 
 export async function signOut(f: FormData) {

@@ -23,7 +23,7 @@ export function ActionForm({ action, locale, submit, okText, children, bar }: {
       {children}
       <div aria-live="polite" className="space-y-2">
         {state.ok && <p className="flex items-center gap-2 font-semibold text-royal"><Icon name="check" className="size-5" />{okText} {state.count}</p>}
-        {state.error && <p key={errs} className="shake flex items-center gap-2 rounded-xl bg-red-50 px-3 py-2 font-semibold text-red-700" role="alert"><Icon name="alert" className="size-5 shrink-0" />{state.error === "answerAll" ? t.answerAll : t.failed}</p>}
+        {state.error && <p key={errs} className="shake flex items-center gap-2 rounded-xl bg-red-50 px-3 py-2 font-semibold text-red-700" role="alert"><Icon name="alert" className="size-5 shrink-0" />{(t as Record<string, string>)[state.error] ?? t.failed}</p>}
         {state.errors && (
           <ul className="list-disc ps-5 text-red-700">
             {state.errors.map((e, i) => <li key={i}>{t.row} {e.row}: <bdi>{e.message}</bdi></li>)}

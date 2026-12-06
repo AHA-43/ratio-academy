@@ -27,4 +27,4 @@ export async function proxy(req: NextRequest) {
   return res;
 }
 
-export const config = { matcher: ["/((?!_next/|auth/|favicon.ico|.*\\.[a-z0-9]+$).*)"] };
+export const config = { matcher: ["/((?!_next/|auth/|api/|favicon.ico|.*\\.[a-z0-9]+$).*)"] };
