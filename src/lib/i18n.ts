@@ -4,6 +4,13 @@ export const isLocale = (v: string): v is Locale => v === "ar" || v === "en";
 export const dirOf = (l: Locale) => (l === "ar" ? "rtl" : "ltr");
 
 const ar = {
+  noTraineesYet: "لا يوجد متدربون بعد", noTraineesHow: "أضف الفروع أولًا، ثم ارفع ملف الموظفين مع role=trainee وعمود stage ليُسجَّلوا في المرحلة مباشرة.", importEmployees: "استيراد الموظفين", downloadTemplate: "تنزيل قالب CSV", stageCodesHelp: "قيم stage: foundational أو intermediate أو advanced. وقيم role: trainee أو supervisor أو admin.",
+  welcomeBack: "أهلًا بك", brandHeadline: "حيث تُصنع جودة فنجان ريشيو", checkInbox: "تفقّد بريدك", sentTo: "أرسلنا رابط الدخول إلى",
+  linkHint: "افتح الرسالة واضغط الرابط من هذا الجهاز. إن لم تجدها، ابحث في الرسائل غير المرغوبة.", resend: "أعد إرسال الرابط", resendIn: "إعادة الإرسال بعد",
+  useOtherEmail: "استخدم بريدًا آخر", sending: "جارٍ الإرسال…", noPassword: "رابط دخول آمن إلى بريدك، بلا كلمة مرور.",
+  featLearnTitle: "تعلّم لكل مرحلة", featLearn: "دورات ودروس تتابع تقدّمك وتكمل من حيث توقفت.",
+  featAssessTitle: "تقييم وجاهزية", featAssess: "اختبار نظري وتقييم ميداني، والجاهزية تظهر لحظيًا.",
+  featCertTitle: "شهادات موثّقة", featCert: "شهادة برمز تحقق يمكن لأي أحد التأكد منه.", loginFooter: "للاستخدام الداخلي لفرق ريشيو",
   backToTop: "العودة للأعلى", holdToConfirm: "اضغط مطولًا للتأكيد",
   achievements: "إنجازاتك", achFirstLesson: "أول درس", achFiveLessons: "خمسة دروس", achCourse: "دورة مكتملة", achSession: "حضرت جلسة", achReady: "جاهز بالكامل", achCertificate: "حصلت على شهادة", answered: "أجبت",
   uploadFile: "أو ارفع ملفًا (PDF، فيديو، صورة حتى 50 ميغابايت)", uploading: "جارٍ الرفع…", uploaded: "رُفع", fileTooBig: "الملف أكبر من 50 ميغابايت.", uploadFailed: "تعذّر رفع الملف. تحقق من صلاحيتك ونوع الملف.", uploadDemo: "رفع الملفات متاح عند الربط بـ Supabase، وليس في الوضع التجريبي.", openFile: "افتح الملف", attachedFile: "ملف مرفق",
@@ -93,6 +100,13 @@ const ar = {
 };
 export type Dict = typeof ar;
 const en: Dict = {
+  noTraineesYet: "No trainees yet", noTraineesHow: "Add branches first, then upload the employees file with role=trainee and a stage column to enrol them straight away.", importEmployees: "Import employees", downloadTemplate: "Download CSV template", stageCodesHelp: "stage values: foundational, intermediate or advanced. role values: trainee, supervisor or admin.",
+  welcomeBack: "Welcome", brandHeadline: "Where the Ratio cup is crafted", checkInbox: "Check your inbox", sentTo: "We sent a sign-in link to",
+  linkHint: "Open the email and tap the link on this device. If it is not there, check your spam folder.", resend: "Resend the link", resendIn: "Resend in",
+  useOtherEmail: "Use a different email", sending: "Sending…", noPassword: "A secure sign-in link to your inbox. No password.",
+  featLearnTitle: "Learning for every stage", featLearn: "Courses and lessons that track your progress and pick up where you left off.",
+  featAssessTitle: "Assessment and readiness", featAssess: "Theory tests and field assessments, with readiness at a glance.",
+  featCertTitle: "Verifiable certificates", featCert: "Certificates with a code anyone can check.", loginFooter: "For internal use by Ratio teams",
   backToTop: "Back to top", holdToConfirm: "Press and hold to confirm",
   achievements: "Your achievements", achFirstLesson: "First lesson", achFiveLessons: "Five lessons", achCourse: "Course completed", achSession: "Attended a session", achReady: "Fully ready", achCertificate: "Certified", answered: "Answered",
   uploadFile: "Or upload a file (PDF, video, image up to 50 MB)", uploading: "Uploading…", uploaded: "Uploaded", fileTooBig: "The file is larger than 50 MB.", uploadFailed: "The upload failed. Check your access and the file type.", uploadDemo: "File upload works when connected to Supabase, not in demo mode.", openFile: "Open file", attachedFile: "Attached file",

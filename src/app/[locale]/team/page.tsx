@@ -69,7 +69,14 @@ export default async function Page({ params, searchParams }: { params: Promise<{
           </li>
         ))}
       </ul>
-      {!shown.length && <p className="card">{t.empty}</p>}
+      {!shown.length && (me.role === "admin" && !list.length ? (
+        <div className="card flex flex-col items-center gap-4 py-10 text-center">
+          <span className="grid size-16 place-items-center rounded-2xl bg-milk text-navy"><Icon name="upload" className="size-8" /></span>
+          <h2 className="text-xl font-bold">{t.noTraineesYet}</h2>
+          <p className="max-w-md text-slate-600">{t.noTraineesHow}</p>
+          <Link href={`/${locale}/import`} className="btn gap-2"><Icon name="upload" />{t.import}</Link>
+        </div>
+      ) : <p className="card">{t.empty}</p>)}
     </Shell>
   );
 }
